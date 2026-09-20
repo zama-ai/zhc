@@ -230,7 +230,7 @@ impl Builder {
             // Digit k of -N rides with m_k: no plaintext operation, no extra block.
             let cst = neg_n[k] as i64;
             let r_lvl = r.map_or(0, |r| *state.levels.get(&r.valid).unwrap_or(&0));
-            let (m, nxt) =
+            let [m, nxt] =
                 self.block_lookup2(w, tri_lut_div3_step(spec, vmin, nrmin, top, cst, top_cst));
             let step_lvl = e_lvl.max(r_lvl) + 1;
             state.levels.insert(m.valid, step_lvl);
@@ -268,7 +268,7 @@ impl Builder {
                     state.columns.entry(k).or_default().push((lo, msg_max));
                     continue;
                 }
-                let (lo, hi) = self.block_lookup2(sum, lo_hi.clone());
+                let [lo, hi] = self.block_lookup2(sum, lo_hi.clone());
                 state.columns.entry(k).or_default().push((lo, msg_max));
                 if k + 1 == total_cut {
                     // Only the overflow check reads them; kept apart from the late carries.
@@ -313,7 +313,7 @@ impl Builder {
             let mut new_levels: Vec<(ValId, u32)> = Vec::new();
             let mut clean = |acc_ct: CiphertextBlock, acc_max: u64, acc_lvl: u32| {
                 if acc_max <= lut2_cap {
-                    let (msg, carry) = self.block_lookup2(acc_ct, Lut2::many_carry_msg(spec));
+                    let [msg, carry] = self.block_lookup2(acc_ct, Lut2::many_carry_msg(spec));
                     nxt_stage.push((carry, acc_max >> msg_w));
                     new_levels.push((carry.valid, acc_lvl + 1));
                     (msg, acc_max.min(msg_max))
@@ -922,7 +922,7 @@ mod test {
             else {
                 unreachable!()
             };
-            Some(vec![IopValue::CiphertextInteger(lhs.mul_lsb(*rhs))])
+            Some(vec![IopValue::CiphertextInteger(lhs.mul_lsb(rhs))])
         }
         for size in (2..128).step_by(2) {
             mul(SpecInteger::new(size, 2, 2)).test_random(100, semantic);
@@ -939,7 +939,7 @@ mod test {
             else {
                 unreachable!()
             };
-            let (product, flag) = lhs.overflow_mul_lsb(*rhs);
+            let (product, flag) = lhs.overflow_mul_lsb(rhs);
             Some(vec![
                 IopValue::CiphertextInteger(product),
                 IopValue::CiphertextBool(flag),
@@ -966,7 +966,7 @@ mod test {
             let (va, vb) = (src_a.make_value(a as _), src_b.make_value(b as _));
             let expected = match (&va, &vb) {
                 (IopValue::CiphertextInteger(x), IopValue::CiphertextInteger(y)) => {
-                    IopValue::CiphertextInteger(x.mul_lsb(*y))
+                    IopValue::CiphertextInteger(x.mul_lsb(y))
                 }
                 _ => unreachable!(),
             };
@@ -1109,7 +1109,7 @@ mod test {
             let (va, vb) = (a.make_value(x), b.make_value(y));
             let expected = match (&va, &vb) {
                 (IopValue::CiphertextInteger(p), IopValue::CiphertextInteger(q)) => {
-                    let (prod, f) = p.overflow_mul_lsb(*q);
+                    let (prod, f) = p.overflow_mul_lsb(q);
                     vec![
                         IopValue::CiphertextInteger(prod),
                         IopValue::CiphertextBool(f),

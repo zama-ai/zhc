@@ -1,0 +1,9 @@
+-fstack-clash-protection
+-ffp-contract=off
+-fdata-sections
+-ffunction-sections
+-fPIC
+-fvisibility=hidden
+-Wno-unused-command-line-argument
+-O3
+-DNDEBUG
