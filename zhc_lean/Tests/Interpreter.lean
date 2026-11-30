@@ -1,8 +1,8 @@
-import Zhc.Ffi.L2r.Builder
+import Zhc.Ffi.Lcr.Builder
 
 namespace Zhc.Tests.Interpreter
 
-open Ffi.L2r
+open Ffi.Lcr
 
 /-- info: #[6, 2, 0, 4, 1] -/
 #guard_msgs in

@@ -14,8 +14,8 @@ fn c_files(dir: &Path, files: &mut Vec<PathBuf>) {
     }
 }
 
-fn toolchain_version(vendor_dir: &Path) -> String {
-    let path = vendor_dir.join("lean-toolchain");
+fn toolchain_version(manifest_dir: &Path) -> String {
+    let path = manifest_dir.join("lean-toolchain");
     let toolchain = std::fs::read_to_string(&path)
         .unwrap_or_else(|e| panic!("failed to read {}: {e}", path.display()));
     toolchain
@@ -27,15 +27,28 @@ fn toolchain_version(vendor_dir: &Path) -> String {
         .to_owned()
 }
 
+fn lean_flags(manifest_dir: &Path) -> Vec<String> {
+    let os = env::var("CARGO_CFG_TARGET_OS").unwrap();
+    let path = manifest_dir.join("vendor/flags").join(&os);
+    let flags = std::fs::read_to_string(&path).unwrap_or_else(|e| {
+        panic!(
+            "no vendored Lean compile flags for the target OS `{os}` at {}: {e}",
+            path.display()
+        )
+    });
+    flags.lines().map(str::to_owned).collect()
+}
+
 fn main() {
     let manifest_dir = PathBuf::from(env::var("CARGO_MANIFEST_DIR").unwrap());
     let vendor_dir = manifest_dir.join("vendor");
     println!("cargo:rerun-if-changed=build.rs");
     println!("cargo:rerun-if-changed=vendor");
+    println!("cargo:rerun-if-changed=lean-toolchain");
 
     let lean_include = PathBuf::from(env::var("DEP_LEANRT_INCLUDE").unwrap());
     let runtime_version = env::var("DEP_LEANRT_VERSION").unwrap();
-    let version = toolchain_version(&vendor_dir);
+    let version = toolchain_version(&manifest_dir);
     assert!(
         runtime_version == version,
         "\n\n\
@@ -46,10 +59,12 @@ fn main() {
     let mut files = Vec::new();
     c_files(&vendor_dir, &mut files);
     files.sort();
-    cc::Build::new()
-        .include(&lean_include)
-        .flag("-ffp-contract=off")
-        .flag("-fvisibility=hidden")
+    let mut build = cc::Build::new();
+    build.opt_level(3).debug(false).include(&lean_include);
+    for flag in lean_flags(&manifest_dir) {
+        build.flag(flag);
+    }
+    build
         .warnings(false)
         .flag("-w")
         .files(&files)

@@ -24,7 +24,7 @@ def addPt (a : CiphertextBlock sb) (b : PlaintextBlock sb) : CiphertextBlock sb 
 def subPt (a : CiphertextBlock sb) (b : PlaintextBlock sb) : CiphertextBlock sb :=
   ofNat (a.toCompleteNat + 2 ^ sb.completeSize - b.toCompleteNat)
 
-def subCt (a : PlaintextBlock sb) (b : CiphertextBlock sb) : CiphertextBlock sb :=
+def ptSub (a : PlaintextBlock sb) (b : CiphertextBlock sb) : CiphertextBlock sb :=
   ofNat (a.toCompleteNat + 2 ^ sb.completeSize - b.toCompleteNat)
 
 def mulPt (a : CiphertextBlock sb) (b : PlaintextBlock sb) : CiphertextBlock sb :=

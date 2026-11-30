@@ -1,0 +1,17 @@
+-Wall
+-Wextra
+-std=c++20
+-D
+LEAN_MMAP
+-ffp-contract=off
+-D
+LEAN_MULTI_THREAD
+-DLEAN_BUILD_TYPE=Release
+-DLEAN_EXPORTING
+-D__CLANG__
+-ftls-model=initial-exec
+-fvisibility=hidden
+-fvisibility-inlines-hidden
+-O3
+-DNDEBUG
+-ftls-model=local-exec

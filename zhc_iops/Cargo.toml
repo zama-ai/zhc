@@ -9,7 +9,7 @@ publish = false
 
 [dependencies]
 zhc_builder.workspace = true
-zhc_iops_r2l.workspace = true
+zhc_iops_rcl.workspace = true
 
 [dev-dependencies]
 zhc_langs.workspace = true

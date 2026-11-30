@@ -1653,12 +1653,12 @@ name = "zhc_iops"
 version = "0.12.4"
 dependencies = [
  "zhc_builder",
- "zhc_iops_r2l",
+ "zhc_iops_rcl",
  "zhc_langs",
 ]
 
 [[package]]
-name = "zhc_iops_l2r"
+name = "zhc_iops_lcr"
 version = "0.12.4"
 dependencies = [
  "zhc_builder",
@@ -1668,12 +1668,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "zhc_iops_r2l"
+name = "zhc_iops_rcl"
 version = "0.12.4"
 dependencies = [
  "cc",
  "zhc_builder",
- "zhc_iops_l2r",
+ "zhc_iops_lcr",
  "zhc_leaninit_sys",
  "zhc_leanrt_sys",
 ]
@@ -1751,6 +1751,7 @@ name = "zhc_scripts"
 version = "0.12.4"
 dependencies = [
  "cbindgen",
+ "serde_json",
 ]
 
 [[package]]

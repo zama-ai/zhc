@@ -160,7 +160,7 @@ private def smokeHs (n : Nat) (x y : Nat) : Nat :=
 
 open BlockAlgebra.Tracer in
 
-def addHillisSteeleCircuit (si : SpecInteger sb22) : IO Ffi.L2r.Builder :=
+def addHillisSteeleCircuit (si : SpecInteger sb22) : IO Ffi.Lcr.Builder :=
   emit sb22 do
     let x ← inputCtInteger si
     let y ← inputCtInteger si

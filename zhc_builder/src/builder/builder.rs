@@ -24,11 +24,12 @@ use crate::{
     },
 };
 use std::{
-    cell::{Cell, Ref, RefCell, RefMut},
+    cell::{Ref, RefCell, RefMut},
     fmt::Debug,
     iter::repeat_n,
     marker::PhantomData,
     rc::Rc,
+    sync::atomic::{AtomicU32, Ordering},
 };
 use zhc_crypto::integer_semantics::{
     EmulatedPlaintextInteger, Flavor, SpecBlock, lut::LookupCheck,
@@ -149,14 +150,10 @@ pub(super) struct BuilderId(u32, PhantomData<*const ()>);
 
 impl BuilderId {
     fn fresh() -> Self {
-        thread_local! {
-            static NEXT: Cell<u32> = const { Cell::new(0) };
-        }
-        let id = NEXT.get();
-        let next = id
-            .checked_add(1)
+        static NEXT: AtomicU32 = AtomicU32::new(0);
+        let id = NEXT
+            .try_update(Ordering::Relaxed, Ordering::Relaxed, |id| id.checked_add(1))
             .expect("Tried to create a builder, but all the builder ids are already used.");
-        NEXT.set(next);
         BuilderId(id, PhantomData)
     }
 }

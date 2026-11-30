@@ -17,13 +17,13 @@ all-fmt-check: zhc-fmt-check
 all-check: zhc-check lean-check-ffi
 
 lean-extern-libs:
-	cd zhc_lean && lake build libzhc_lean_shim:shared libzhc_iops_l2r:shared
+	cd zhc_lean && lake build libzhc_lean_shim:shared libzhc_iops_lcr:shared
 
 lean-update-ffi: lean-extern-libs
-	cargo run --locked -p zhc_scripts --example generate_lean
+	cargo run --locked -p zhc_scripts --bin generate_lean
 
 lean-check-ffi: lean-extern-libs
-	cargo test --locked -p zhc_scripts --example generate_lean -- --ignored --nocapture generated_files_are_up_to_date
+	cargo test --locked -p zhc_scripts --bin generate_lean -- --ignored --nocapture generated_files_are_up_to_date
 
 lean-test: lean-extern-libs
 	cd zhc_lean && lake test

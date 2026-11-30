@@ -1,4 +1,4 @@
-import Zhc.Ffi.R2l.Macro
+import Zhc.Ffi.Rcl.Macro
 import Zhc.Iops.AddRippleCarry.Theorems
 
 /-!
@@ -130,11 +130,11 @@ zhc_export add (si : SpecInteger sb22) (x y : CiphertextInteger si) : (r : Ciphe
   clean := addRippleCarry_isClean
   projects := addRippleCarry_traced_projects
 
-/-- info: add.export : Ffi.L2r.Builder → Ffi.L2r.CiphertextInteger → Ffi.L2r.CiphertextInteger → USize → IO Unit -/
+/-- info: add.export : Ffi.Lcr.Builder → Ffi.Lcr.CiphertextInteger → Ffi.Lcr.CiphertextInteger → IO Ffi.Lcr.CiphertextInteger -/
 #guard_msgs in
 #check @add.export
 
-/-- info: add.run : Ffi.L2r.Builder → Ffi.L2r.CiphertextInteger → Ffi.L2r.CiphertextInteger → IO Ffi.L2r.CiphertextInteger -/
+/-- info: add.run : Ffi.Lcr.Builder → Ffi.Lcr.CiphertextInteger → Ffi.Lcr.CiphertextInteger → IO Ffi.Lcr.CiphertextInteger -/
 #guard_msgs in
 #check @add.run
 
@@ -163,7 +163,7 @@ info: add.projects : ∀ (si : SpecInteger sb22) (x y : TrCtInteger si),
 #guard_msgs in
 #check @add.projects
 
-/-- info: add.circuit : SpecInteger sb22 → IO Ffi.L2r.Builder -/
+/-- info: add.circuit : SpecInteger sb22 → IO Ffi.Lcr.Builder -/
 #guard_msgs in
 #check @add.circuit
 
@@ -185,9 +185,9 @@ zhc_export mixed (si sj : SpecInteger sb22) (x : CiphertextInteger si) (p : Plai
   projects := pickBool_projects
 
 /--
-info: mixed.export : Ffi.L2r.Builder →
-  Ffi.L2r.CiphertextInteger →
-    Ffi.L2r.PlaintextInteger → Ffi.L2r.CiphertextBool → Ffi.L2r.CiphertextInteger → USize → IO Unit
+info: mixed.export : Ffi.Lcr.Builder →
+  Ffi.Lcr.CiphertextInteger →
+    Ffi.Lcr.PlaintextInteger → Ffi.Lcr.CiphertextBool → Ffi.Lcr.CiphertextInteger → IO Ffi.Lcr.CiphertextBool
 -/
 #guard_msgs in
 #check @mixed.export
@@ -201,7 +201,7 @@ info: mixed.correct : ∀ (si sj : SpecInteger sb22) (x : CiphertextInteger si) 
 #guard_msgs in
 #check @mixed.correct
 
-/-- info: mixed.circuit : SpecInteger sb22 → SpecInteger sb22 → IO Ffi.L2r.Builder -/
+/-- info: mixed.circuit : SpecInteger sb22 → SpecInteger sb22 → IO Ffi.Lcr.Builder -/
 #guard_msgs in
 #check @mixed.circuit
 
@@ -213,11 +213,11 @@ zhc_export fresh (si sj : SpecInteger sb22) (x : CiphertextInteger si) : (_r : C
   clean := freshInt_clean
   projects := freshInt_projects
 
-/-- info: fresh.export : Ffi.L2r.Builder → UInt16 → Ffi.L2r.CiphertextInteger → USize → IO Unit -/
+/-- info: fresh.export : Ffi.Lcr.Builder → UInt16 → Ffi.Lcr.CiphertextInteger → IO Ffi.Lcr.CiphertextInteger -/
 #guard_msgs in
 #check @fresh.export
 
-/-- info: fresh.circuit : SpecInteger sb22 → SpecInteger sb22 → IO Ffi.L2r.Builder -/
+/-- info: fresh.circuit : SpecInteger sb22 → SpecInteger sb22 → IO Ffi.Lcr.Builder -/
 #guard_msgs in
 #check @fresh.circuit
 
@@ -230,13 +230,16 @@ zhc_export two (si : SpecInteger sb22) (x : CiphertextInteger si) (b : Ciphertex
   clean := pair2_clean
   projects := pair2_projects
 
-/-- info: two.export : Ffi.L2r.Builder → Ffi.L2r.CiphertextInteger → Ffi.L2r.CiphertextBool → USize → USize → IO Unit -/
+/--
+info: two.export : Ffi.Lcr.Builder →
+  Ffi.Lcr.CiphertextInteger → Ffi.Lcr.CiphertextBool → IO (Ffi.Lcr.CiphertextInteger × Ffi.Lcr.CiphertextBool)
+-/
 #guard_msgs in
 #check @two.export
 
 /--
-info: two.run : Ffi.L2r.Builder →
-  Ffi.L2r.CiphertextInteger → Ffi.L2r.CiphertextBool → IO (Ffi.L2r.CiphertextInteger × Ffi.L2r.CiphertextBool)
+info: two.run : Ffi.Lcr.Builder →
+  Ffi.Lcr.CiphertextInteger → Ffi.Lcr.CiphertextBool → IO (Ffi.Lcr.CiphertextInteger × Ffi.Lcr.CiphertextBool)
 -/
 #guard_msgs in
 #check @two.run
@@ -258,17 +261,19 @@ zhc_export three (si : SpecInteger sb22) (x y : CiphertextInteger si) (b : Ciphe
   projects := rotate3_projects
 
 /--
-info: three.export : Ffi.L2r.Builder →
-  Ffi.L2r.CiphertextInteger → Ffi.L2r.CiphertextInteger → Ffi.L2r.CiphertextBool → USize → USize → USize → IO Unit
+info: three.export : Ffi.Lcr.Builder →
+  Ffi.Lcr.CiphertextInteger →
+    Ffi.Lcr.CiphertextInteger →
+      Ffi.Lcr.CiphertextBool → IO (Ffi.Lcr.CiphertextInteger × Ffi.Lcr.CiphertextBool × Ffi.Lcr.CiphertextInteger)
 -/
 #guard_msgs in
 #check @three.export
 
 /--
-info: three.run : Ffi.L2r.Builder →
-  Ffi.L2r.CiphertextInteger →
-    Ffi.L2r.CiphertextInteger →
-      Ffi.L2r.CiphertextBool → IO (Ffi.L2r.CiphertextInteger × Ffi.L2r.CiphertextBool × Ffi.L2r.CiphertextInteger)
+info: three.run : Ffi.Lcr.Builder →
+  Ffi.Lcr.CiphertextInteger →
+    Ffi.Lcr.CiphertextInteger →
+      Ffi.Lcr.CiphertextBool → IO (Ffi.Lcr.CiphertextInteger × Ffi.Lcr.CiphertextBool × Ffi.Lcr.CiphertextInteger)
 -/
 #guard_msgs in
 #check @three.run
@@ -405,7 +410,7 @@ error: Application type mismatch: The argument
 has type
   TrCtInteger si
 but is expected to have type
-  Ffi.L2r.Builder
+  Ffi.Lcr.Builder
 in the application
   same1 si x y
 ---
@@ -418,13 +423,13 @@ Note: Expected a function because this term is being applied to the argument
   Zhc.BlockAlgebra.Tracer.model✝ y
 ---
 error: Application type mismatch: The argument
-  Ffi.R2l.tracedCt si y
+  Ffi.Rcl.tracedCt si y
 has type
   TrCtInteger si
 but is expected to have type
-  Ffi.L2r.Builder
+  Ffi.Lcr.Builder
 in the application
-  same1 si (Ffi.R2l.tracedCt si x) (Ffi.R2l.tracedCt si y)
+  same1 si (Ffi.Rcl.tracedCt si x) (Ffi.Rcl.tracedCt si y)
 ---
 error: Application type mismatch: The argument
   y
@@ -440,7 +445,7 @@ error: Application type mismatch: The argument
 has type
   TrCtInteger si
 but is expected to have type
-  Ffi.L2r.Builder
+  Ffi.Lcr.Builder
 in the application
   same1_projects si x y
 -/
@@ -465,7 +470,7 @@ error: Zhc.Tests.rogue is exported without Zhc.Tests.rogue.projects: exports mus
 -/
 #guard_msgs in
 @[export zhc_lean_export_rogue]
-def rogue (_b : Ffi.L2r.Builder) (x : Ffi.L2r.CiphertextInteger) : IO Ffi.L2r.CiphertextInteger :=
+def rogue (_b : Ffi.Lcr.Builder) (x : Ffi.Lcr.CiphertextInteger) : IO Ffi.Lcr.CiphertextInteger :=
   pure x
 
 /-- error: Zhc.Tests.sorried.correct uses sorry -/
@@ -509,7 +514,7 @@ info: ╔═══════════════════════�
 /-- info: handle int size does not match the signature -/
 #guard_msgs in
 #eval report do
-  let b ← Ffi.L2r.Builder.new (← Ffi.L2r.SpecBlock.new 2 2)
+  let b ← Ffi.Lcr.Builder.new (← Ffi.Lcr.SpecBlock.new 2 2)
   let x ← b.ciphertextIntegerInput 8
   let y ← b.ciphertextIntegerInput 4
   let _ ← add.run b x y
@@ -517,7 +522,7 @@ info: ╔═══════════════════════�
 /-- info: handle block spec does not match the algorithm block spec -/
 #guard_msgs in
 #eval report do
-  let b ← Ffi.L2r.Builder.new (← Ffi.L2r.SpecBlock.new 1 1)
+  let b ← Ffi.Lcr.Builder.new (← Ffi.Lcr.SpecBlock.new 1 1)
   let x ← b.ciphertextIntegerInput 8
   let y ← b.ciphertextIntegerInput 8
   let _ ← add.run b x y
@@ -525,8 +530,8 @@ info: ╔═══════════════════════�
 /-- info: builder block spec does not match the algorithm block spec -/
 #guard_msgs in
 #eval report do
-  let a ← Ffi.L2r.Builder.new (← Ffi.L2r.SpecBlock.new 2 2)
-  let b ← Ffi.L2r.Builder.new (← Ffi.L2r.SpecBlock.new 1 1)
+  let a ← Ffi.Lcr.Builder.new (← Ffi.Lcr.SpecBlock.new 2 2)
+  let b ← Ffi.Lcr.Builder.new (← Ffi.Lcr.SpecBlock.new 1 1)
   let x ← a.ciphertextIntegerInput 8
   let y ← a.ciphertextIntegerInput 8
   let _ ← add.run b x y
@@ -534,7 +539,7 @@ info: ╔═══════════════════════�
 /-- info: handle int size does not match the signature -/
 #guard_msgs in
 #eval report do
-  let b ← Ffi.L2r.Builder.new (← Ffi.L2r.SpecBlock.new 2 2)
+  let b ← Ffi.Lcr.Builder.new (← Ffi.Lcr.SpecBlock.new 2 2)
   let x ← b.ciphertextIntegerInput 8
   let p ← b.plaintextIntegerInput 4
   let c ← b.ciphertextBoolInput
@@ -544,8 +549,8 @@ info: ╔═══════════════════════�
 /-- info: handle block spec does not match the algorithm block spec -/
 #guard_msgs in
 #eval report do
-  let b ← Ffi.L2r.Builder.new (← Ffi.L2r.SpecBlock.new 2 2)
-  let other ← Ffi.L2r.Builder.new (← Ffi.L2r.SpecBlock.new 1 1)
+  let b ← Ffi.Lcr.Builder.new (← Ffi.Lcr.SpecBlock.new 2 2)
+  let other ← Ffi.Lcr.Builder.new (← Ffi.Lcr.SpecBlock.new 1 1)
   let x ← b.ciphertextIntegerInput 8
   let p ← b.plaintextIntegerInput 8
   let c ← other.ciphertextBoolInput
@@ -555,7 +560,7 @@ info: ╔═══════════════════════�
 /-- info: int size is not a multiple of the block message size -/
 #guard_msgs in
 #eval report do
-  let b ← Ffi.L2r.Builder.new (← Ffi.L2r.SpecBlock.new 2 2)
+  let b ← Ffi.Lcr.Builder.new (← Ffi.Lcr.SpecBlock.new 2 2)
   let x ← b.ciphertextIntegerInput 8
   let _ ← fresh.run b 3 x
 
@@ -565,7 +570,7 @@ accepted
 -/
 #guard_msgs in
 #eval report do
-  let b ← Ffi.L2r.Builder.new (← Ffi.L2r.SpecBlock.new 2 2)
+  let b ← Ffi.Lcr.Builder.new (← Ffi.Lcr.SpecBlock.new 2 2)
   let x ← b.ciphertextIntegerInput 8
   let r ← fresh.run b 6 x
   let spec ← r.spec

@@ -2,7 +2,7 @@
 
 Part of [ZHC](https://github.com/zama-ai/zhc), the compiler toolchain for FHE computation.
 
-This crate contains the development scripts of the workspace. Each script is an example of the crate. It is internal to the workspace and not published.
+This crate contains the development scripts of the workspace. Each script is a binary of the crate. It is internal to the workspace and not published.
 
 ## License
 

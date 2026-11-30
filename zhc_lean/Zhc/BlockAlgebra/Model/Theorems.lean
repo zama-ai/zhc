@@ -66,7 +66,7 @@ variable {sb : SpecBlock} {si : SpecInteger sb}
   rfl
 
 @[simp] theorem ptSub_eq (a : PlaintextBlock sb) (b : CiphertextBlock sb) :
-  BlockAlgebra.ptSub (sb := sb) (M := Id) a b = Operators.subCt a b
+  BlockAlgebra.ptSub (sb := sb) (M := Id) a b = ptSub a b
 :=
   rfl
 

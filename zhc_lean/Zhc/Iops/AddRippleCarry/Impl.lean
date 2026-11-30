@@ -41,7 +41,7 @@ example : smoke16.toNat = 4464 := by decide
 
 open BlockAlgebra.Tracer in
 
-def addRippleCarryCircuit (si : SpecInteger sb22) : IO Ffi.L2r.Builder :=
+def addRippleCarryCircuit (si : SpecInteger sb22) : IO Ffi.Lcr.Builder :=
   emit sb22 do
     let x ← inputCtInteger si
     let y ← inputCtInteger si

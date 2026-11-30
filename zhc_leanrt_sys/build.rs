@@ -8,8 +8,8 @@ fn read(path: &Path) -> String {
         .unwrap_or_else(|e| panic!("failed to read {}: {e}", path.display()))
 }
 
-fn toolchain_version(vendor_dir: &Path) -> (String, String, String) {
-    let toolchain = read(&vendor_dir.join("lean-toolchain"));
+fn toolchain_version(manifest_dir: &Path) -> (String, String, String) {
+    let toolchain = read(&manifest_dir.join("lean-toolchain"));
     let version = toolchain
         .trim()
         .rsplit(':')
@@ -23,21 +23,35 @@ fn toolchain_version(vendor_dir: &Path) -> (String, String, String) {
     }
 }
 
-fn runtime_sources(src: &Path) -> Vec<PathBuf> {
-    let cmake = read(&src.join("runtime/CMakeLists.txt"));
-    let block = cmake
-        .split_once("RUNTIME_OBJS")
-        .and_then(|(_, rest)| rest.split_once(')'))
-        .expect("no `RUNTIME_OBJS` list in src/runtime/CMakeLists.txt")
-        .0;
-    block
-        .split_whitespace()
-        .filter(|f| f.ends_with(".cpp") && !EXCLUDED.contains(f))
-        .map(|f| src.join("runtime").join(f))
+fn lean_flags(manifest_dir: &Path) -> Vec<String> {
+    let os = env::var("CARGO_CFG_TARGET_OS").unwrap();
+    let path = manifest_dir.join("vendor/flags").join(&os);
+    let flags = std::fs::read_to_string(&path).unwrap_or_else(|e| {
+        panic!(
+            "no vendored Lean compile flags for the target OS `{os}` at {}: {e}",
+            path.display()
+        )
+    });
+    flags.lines().map(str::to_owned).collect()
+}
+
+fn runtime_sources(manifest_dir: &Path, src: &Path) -> Vec<PathBuf> {
+    let os = env::var("CARGO_CFG_TARGET_OS").unwrap();
+    let path = manifest_dir.join("vendor/sources").join(&os);
+    let sources = std::fs::read_to_string(&path).unwrap_or_else(|e| {
+        panic!(
+            "no vendored Lean runtime source list for the target OS `{os}` at {}: {e}",
+            path.display()
+        )
+    });
+    sources
+        .lines()
+        .filter(|f| !EXCLUDED.contains(&Path::new(f).file_name().unwrap().to_str().unwrap()))
+        .map(|f| src.join(f))
         .collect()
 }
 
-fn write_headers(vendor_dir: &Path, include: &Path) -> String {
+fn write_headers(manifest_dir: &Path, vendor_dir: &Path, include: &Path) -> String {
     let lean_include = include.join("lean");
     std::fs::create_dir_all(&lean_include).unwrap();
     for entry in std::fs::read_dir(vendor_dir.join("src/include/lean")).unwrap() {
@@ -47,7 +61,7 @@ fn write_headers(vendor_dir: &Path, include: &Path) -> String {
         }
     }
 
-    let (major, minor, patch) = toolchain_version(vendor_dir);
+    let (major, minor, patch) = toolchain_version(manifest_dir);
     let version = format!("{major}.{minor}.{patch}");
     let target = env::var("TARGET").unwrap();
     std::fs::write(
@@ -80,10 +94,11 @@ fn main() {
     let src = vendor_dir.join("src");
     println!("cargo:rerun-if-changed=build.rs");
     println!("cargo:rerun-if-changed=vendor");
+    println!("cargo:rerun-if-changed=lean-toolchain");
 
     let out_dir = PathBuf::from(env::var("OUT_DIR").unwrap());
     let include = out_dir.join("include");
-    let version = write_headers(&vendor_dir, &include);
+    let version = write_headers(&manifest_dir, &vendor_dir, &include);
 
     let uv = pkg_config::Config::new()
         .probe("libuv")
@@ -94,22 +109,21 @@ fn main() {
             )
         });
 
-    cc::Build::new()
+    let mut build = cc::Build::new();
+    build
         .cpp(true)
-        .std("c++20")
+        .opt_level(3)
+        .debug(false)
         .include(&include)
         .include(&src)
-        .includes(&uv.include_paths)
-        .define("NDEBUG", None)
-        .define("LEAN_MULTI_THREAD", None)
-        .define("LEAN_EXPORTING", None)
-        .define("LEAN_BUILD_TYPE", "\"Release\"")
-        .flag("-ffp-contract=off")
-        .flag_if_supported("-ftls-model=local-exec")
-        .opt_level(3)
+        .includes(&uv.include_paths);
+    for flag in lean_flags(&manifest_dir) {
+        build.flag(flag);
+    }
+    build
         .warnings(false)
         .flag("-w")
-        .files(runtime_sources(&src))
+        .files(runtime_sources(&manifest_dir, &src))
         .compile("leanrt");
 
     println!("cargo:include={}", include.display());

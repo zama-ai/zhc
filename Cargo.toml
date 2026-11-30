@@ -21,8 +21,8 @@ members = [
     "zhc_abc",
     "zhc_leanrt_sys",
     "zhc_leaninit_sys",
-    "zhc_iops_l2r",
-    "zhc_iops_r2l",
+    "zhc_iops_lcr",
+    "zhc_iops_rcl",
     "zhc_iops",
     "zhc_scripts",
 ]
@@ -47,8 +47,8 @@ default-members = [
     "zhc_abc",
     "zhc_leanrt_sys",
     "zhc_leaninit_sys",
-    "zhc_iops_r2l",
-    "zhc_iops_l2r",
+    "zhc_iops_rcl",
+    "zhc_iops_lcr",
     "zhc_iops",
 ]
 resolver = "3"
@@ -81,8 +81,8 @@ zhc_abc_sys = { path = "zhc_abc_sys", version = "0.12.4"}
 zhc_abc = { path = "zhc_abc", version = "0.12.4"}
 zhc_leanrt_sys = { path = "zhc_leanrt_sys", version = "0.12.4"}
 zhc_leaninit_sys = { path = "zhc_leaninit_sys", version = "0.12.4"}
-zhc_iops_r2l = { path = "zhc_iops_r2l", version = "0.12.4"}
-zhc_iops_l2r = { path = "zhc_iops_l2r", version = "0.12.4"}
+zhc_iops_rcl = { path = "zhc_iops_rcl", version = "0.12.4"}
+zhc_iops_lcr = { path = "zhc_iops_lcr", version = "0.12.4"}
 zhc_iops = { path = "zhc_iops", version = "0.12.4"}
 zhc_scripts = { path = "zhc_scripts", version = "0.12.4"}
 

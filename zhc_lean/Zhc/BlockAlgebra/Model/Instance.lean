@@ -30,7 +30,7 @@ instance instBlockAlgebraId (sb : SpecBlock) : BlockAlgebra sb Id where
   packCt a mul b := Operators.mac a mul b
   addPt a b := Operators.addPt a b
   subPt a b := Operators.subPt a b
-  ptSub a b := Operators.subCt a b
+  ptSub a b := Operators.ptSub a b
   mulPt a b := Operators.mulPt a b
 
   extractCtBlock x i := x.getBlock i

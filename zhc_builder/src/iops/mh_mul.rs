@@ -498,7 +498,7 @@ impl Builder {
                             let m = self.block_lookup(acc, Lut1::msg_only(spec));
                             next[col].push((m, msg_max));
                         } else if acc_max <= lut2_cap {
-                            let (m, c) = self.block_lookup2(acc, Lut2::many_carry_msg(spec));
+                            let [m, c] = self.block_lookup2(acc, Lut2::many_carry_msg(spec));
                             next[col].push((m, acc_max.min(msg_max)));
                             next[col + 1].push((c, acc_max >> msg_w));
                         } else {
@@ -841,7 +841,7 @@ mod test {
             else {
                 unreachable!()
             };
-            Some(vec![IopValue::CiphertextInteger(lhs.mul_lsb(*rhs))])
+            Some(vec![IopValue::CiphertextInteger(lhs.mul_lsb(rhs))])
         }
         for split_depth in SPLIT_DEPTH.iter() {
             for size in (4 * *split_depth as u16..=128).step_by(2 * *split_depth as usize) {

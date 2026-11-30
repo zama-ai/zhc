@@ -30,7 +30,7 @@ def emit (label : String) (rs : Array (TrCtBlock sb)) : TraceM (Array Case) := d
   return cases
 
 def check (name : String) (prog : TraceM (Array Case)) : IO Unit := do
-  let b ← Ffi.L2r.Builder.new (← Ffi.L2r.SpecBlock.ofModel sb)
+  let b ← Ffi.Lcr.Builder.new (← Ffi.Lcr.SpecBlock.ofModel sb)
   let cases ← prog.run b
   let got ← b.interpret #[] cases.size.toUSize
   let mismatches := (cases.zip got).filter fun (c, g) => c.expected != g.toNat

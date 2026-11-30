@@ -6,7 +6,7 @@ import Zhc.Model.PlaintextBlock
 import Zhc.Model.PlaintextInteger
 import Zhc.Model.Lookup
 import Zhc.Model.Operators
-import Zhc.Ffi.L2r.Builder
+import Zhc.Ffi.Lcr.Builder
 
 namespace Zhc.BlockAlgebra.Tracer
 
@@ -16,12 +16,12 @@ structure Traced (H : Type) (β : Type) where
   handle : H
   model : β
 
-abbrev TraceM := ReaderT Ffi.L2r.Builder IO
-abbrev TrCtBlock (sb : SpecBlock) := Traced Ffi.L2r.CiphertextBlock (CiphertextBlock sb)
-abbrev TrPtBlock (sb : SpecBlock) := Traced Ffi.L2r.PlaintextBlock (PlaintextBlock sb)
-abbrev TrCtBool (sb : SpecBlock) := Traced Ffi.L2r.CiphertextBool (CiphertextBool sb)
-abbrev TrCtInteger {sb : SpecBlock} (si : SpecInteger sb) := Traced Ffi.L2r.CiphertextInteger (CiphertextInteger si)
-abbrev TrPtInteger {sb : SpecBlock} (si : SpecInteger sb) := Traced Ffi.L2r.PlaintextInteger (PlaintextInteger si)
+abbrev TraceM := ReaderT Ffi.Lcr.Builder IO
+abbrev TrCtBlock (sb : SpecBlock) := Traced Ffi.Lcr.CiphertextBlock (CiphertextBlock sb)
+abbrev TrPtBlock (sb : SpecBlock) := Traced Ffi.Lcr.PlaintextBlock (PlaintextBlock sb)
+abbrev TrCtBool (sb : SpecBlock) := Traced Ffi.Lcr.CiphertextBool (CiphertextBool sb)
+abbrev TrCtInteger {sb : SpecBlock} (si : SpecInteger sb) := Traced Ffi.Lcr.CiphertextInteger (CiphertextInteger si)
+abbrev TrPtInteger {sb : SpecBlock} (si : SpecInteger sb) := Traced Ffi.Lcr.PlaintextInteger (PlaintextInteger si)
 
 variable {sb : SpecBlock} {si : SpecInteger sb}
 
@@ -71,7 +71,7 @@ def subPt (a : TrCtBlock sb) (b : TrPtBlock sb) : TraceM (TrCtBlock sb) := do
 
 def ptSub (a : TrPtBlock sb) (b : TrCtBlock sb) : TraceM (TrCtBlock sb) := do
   let h ← (← read).blockPlaintextSub a.handle b.handle
-  pure ⟨h, Operators.subCt a.model b.model⟩
+  pure ⟨h, Operators.ptSub a.model b.model⟩
 
 def mulPt (a : TrCtBlock sb) (b : TrPtBlock sb) : TraceM (TrCtBlock sb) := do
   let h ← (← read).blockMulPlaintext a.handle b.handle
@@ -98,43 +98,43 @@ def extractBoolBlock (b : TrCtBool sb) : TraceM (TrCtBlock sb) := do
   let h ← (← read).ciphertextBoolGetBlock b.handle
   pure ⟨h, b.model.block⟩
 
-private def unpack2 (r : Array Ffi.L2r.CiphertextBlock) :
-    IO (Ffi.L2r.CiphertextBlock × Ffi.L2r.CiphertextBlock) :=
+private def unpack2 (r : Array Ffi.Lcr.CiphertextBlock) :
+    IO (Ffi.Lcr.CiphertextBlock × Ffi.Lcr.CiphertextBlock) :=
   match r with
   | #[a, b] => pure (a, b)
   | _ => throw (IO.userError "lookup2 returned an unexpected number of blocks")
 
-private def unpack4 (r : Array Ffi.L2r.CiphertextBlock) :
-    IO (Ffi.L2r.CiphertextBlock × Ffi.L2r.CiphertextBlock × Ffi.L2r.CiphertextBlock × Ffi.L2r.CiphertextBlock) :=
+private def unpack4 (r : Array Ffi.Lcr.CiphertextBlock) :
+    IO (Ffi.Lcr.CiphertextBlock × Ffi.Lcr.CiphertextBlock × Ffi.Lcr.CiphertextBlock × Ffi.Lcr.CiphertextBlock) :=
   match r with
   | #[a, b, c, d] => pure (a, b, c, d)
   | _ => throw (IO.userError "lookup4 returned an unexpected number of blocks")
 
-private def unpack8 (r : Array Ffi.L2r.CiphertextBlock) :
-    IO (Ffi.L2r.CiphertextBlock × Ffi.L2r.CiphertextBlock × Ffi.L2r.CiphertextBlock × Ffi.L2r.CiphertextBlock ×
-        Ffi.L2r.CiphertextBlock × Ffi.L2r.CiphertextBlock × Ffi.L2r.CiphertextBlock × Ffi.L2r.CiphertextBlock) :=
+private def unpack8 (r : Array Ffi.Lcr.CiphertextBlock) :
+    IO (Ffi.Lcr.CiphertextBlock × Ffi.Lcr.CiphertextBlock × Ffi.Lcr.CiphertextBlock × Ffi.Lcr.CiphertextBlock ×
+        Ffi.Lcr.CiphertextBlock × Ffi.Lcr.CiphertextBlock × Ffi.Lcr.CiphertextBlock × Ffi.Lcr.CiphertextBlock) :=
   match r with
   | #[a, b, c, d, e, f, g, h] => pure (a, b, c, d, e, f, g, h)
   | _ => throw (IO.userError "lookup8 returned an unexpected number of blocks")
 
 def pbs (lut : Lut1 sb) (a : TrCtBlock sb) : TraceM (TrCtBlock sb) := do
-  let h ← (← read).blockLookup a.handle (← Ffi.L2r.Lut1.ofModel lut)
+  let h ← (← read).blockLookup a.handle (← Ffi.Lcr.Lut1.ofModel lut)
   pure ⟨h, lut.output a.model 0⟩
 
 def pbs2 (lut : Lut2 sb) (a : TrCtBlock sb) : TraceM (TrCtBlock sb × TrCtBlock sb) := do
-  let h ← unpack2 (← (← read).blockLookup2 a.handle (← Ffi.L2r.Lut2.ofModel lut))
+  let h ← unpack2 (← (← read).blockLookup2 a.handle (← Ffi.Lcr.Lut2.ofModel lut))
   pure (⟨h.1, lut.output a.model 0⟩, ⟨h.2, lut.output a.model 1⟩)
 
 def pbs4 (lut : Lut4 sb) (a : TrCtBlock sb) :
     TraceM (TrCtBlock sb × TrCtBlock sb × TrCtBlock sb × TrCtBlock sb) := do
-  let h ← unpack4 (← (← read).blockLookup4 a.handle (← Ffi.L2r.Lut4.ofModel lut))
+  let h ← unpack4 (← (← read).blockLookup4 a.handle (← Ffi.Lcr.Lut4.ofModel lut))
   pure (⟨h.1, lut.output a.model 0⟩, ⟨h.2.1, lut.output a.model 1⟩,
     ⟨h.2.2.1, lut.output a.model 2⟩, ⟨h.2.2.2, lut.output a.model 3⟩)
 
 def pbs8 (lut : Lut8 sb) (a : TrCtBlock sb) :
     TraceM (TrCtBlock sb × TrCtBlock sb × TrCtBlock sb × TrCtBlock sb ×
       TrCtBlock sb × TrCtBlock sb × TrCtBlock sb × TrCtBlock sb) := do
-  let h ← unpack8 (← (← read).blockLookup8 a.handle (← Ffi.L2r.Lut8.ofModel lut))
+  let h ← unpack8 (← (← read).blockLookup8 a.handle (← Ffi.Lcr.Lut8.ofModel lut))
   pure (⟨h.1, lut.output a.model 0⟩, ⟨h.2.1, lut.output a.model 1⟩,
     ⟨h.2.2.1, lut.output a.model 2⟩, ⟨h.2.2.2.1, lut.output a.model 3⟩,
     ⟨h.2.2.2.2.1, lut.output a.model 4⟩, ⟨h.2.2.2.2.2.1, lut.output a.model 5⟩,
@@ -175,8 +175,8 @@ def inputCtInteger (si : SpecInteger sb) : TraceM (TrCtInteger si) := do
 def outputCtInteger (x : TrCtInteger si) : TraceM Unit := do
   (← read).ciphertextIntegerOutput x.handle
 
-def emit (sb : SpecBlock) (prog : TraceM Unit) : IO Ffi.L2r.Builder := do
-  let builder ← Ffi.L2r.Builder.new (← Ffi.L2r.SpecBlock.ofModel sb)
+def emit (sb : SpecBlock) (prog : TraceM Unit) : IO Ffi.Lcr.Builder := do
+  let builder ← Ffi.Lcr.Builder.new (← Ffi.Lcr.SpecBlock.ofModel sb)
   prog.run builder
   return builder
 
