@@ -8,6 +8,7 @@ type FromPath = PathBuf;
 type ToPath = PathBuf;
 type Associations = Vec<(FromPath, ToPath)>;
 
+const LEAN_SHA1: &str = "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9";
 const HEADER: &str = "zhc_iops_lcr/include/zhc_iops_lcr.h";
 const EXPORTS: &str = "zhc_iops_rcl/src/exports.rs";
 const RCL_VENDOR: &str = "zhc_iops_rcl/vendor";
@@ -32,6 +33,10 @@ const LEAN_SPARSE_PATHS: [&str; 11] = [
     "/tests/**/run_bench.sh",
 ];
 const PLATFORMS: [(&str, &str); 2] = [("Linux", "linux"), ("Darwin", "macos")];
+// Options for the configure-only run of `src/CMakeLists.txt` on the Lean repository. The
+// goal is to reproduce the configuration of the shipped toolchains, which Lean's release CI
+// (`.github/workflows/build-template.yml`) produces with `cmake --preset release` of
+// `CMakePresets.json` plus the options printed by `script/prepare-llvm-{linux,macos}.sh`.
 const CMAKE_OPTIONS: [&str; 16] = [
     "-G",
     "Unix Makefiles",
@@ -55,6 +60,12 @@ const SOURCES_DIR: &str = "sources";
 const RUNTIME_TARGET: &str = "runtime/CMakeFiles/leanrt.dir/";
 const DUMMY_SOURCE: &str = "DUMMY.c";
 const DUMMY_OBJECT: &str = "DUMMY.o";
+// Those are compile flags that are added by `lake` when it calls `leanc`. They can't be extracted
+// from the cmake configure step so we have to manually add them.
+// `LAKE_LEANC_ARGS` is `BuildType.leancArgs` for the default `release` build type, in
+// `src/lake/Lake/Config/LeanConfig.lean` of the Lean repository.
+// `LAKE_EXPORT_ARGS` is what `Module.recBuildLeanCToOExport` in `src/lake/Lake/Build/Module.lean`
+// appends for the `.c.o.export` objects, so that the Lean symbols of the module are exported.
 const LAKE_LEANC_ARGS: [&str; 2] = ["-O3", "-DNDEBUG"];
 const LAKE_EXPORT_ARGS: [&str; 1] = ["-DLEAN_EXPORTING"];
 
@@ -84,6 +95,7 @@ fn lake() -> Command {
     let lake = std::env::var("LAKE").unwrap_or_else(|_| "lake".into());
     let mut cmd = Command::new(lake);
     cmd.current_dir(lean_dir())
+        // needed to prevent tripping up cargo when building the zhc binding for lean.
         .env_remove("RUSTC_WORKSPACE_WRAPPER");
     cmd
 }
@@ -194,13 +206,16 @@ fn fetch_lean_sources(staging: &Path) -> PathBuf {
         .arg(&clone)
         .args(["rev-parse", "HEAD"]));
     let commit = commit.trim();
+    assert!(
+        commit == LEAN_SHA1,
+        "the tag v{} of {LEAN_REPO} is at commit {commit}, but LEAN_SHA1 is {LEAN_SHA1}",
+        lean_version()
+    );
     let built = run(lake().args(["env", "lean", "--githash"]));
     let built = built.trim();
     assert!(
-        commit == built,
-        "the tag v{} of {LEAN_REPO} is at commit {commit}, \
-         but the installed Lean toolchain was built from commit {built}",
-        lean_version()
+        built == LEAN_SHA1,
+        "the installed Lean toolchain was built from commit {built}, but LEAN_SHA1 is {LEAN_SHA1}"
     );
     println!("Checked out lean sources at commit {commit}");
     clone
@@ -550,7 +565,23 @@ fn update(associations: &Associations) {
     }
 }
 
+fn confirm(what: &str) {
+    use std::io::{BufRead, Write};
+    print!("Did you make sure that {what} are up to date [Y/n] ");
+    std::io::stdout().flush().unwrap();
+    let mut answer = String::new();
+    std::io::stdin().lock().read_line(&mut answer).unwrap();
+    let answer = answer.trim();
+    if !(answer.is_empty() || answer.eq_ignore_ascii_case("y")) {
+        eprintln!("aborted: check {what} first");
+        std::process::exit(1);
+    }
+}
+
 fn main() {
+    confirm("LAKE_LEANC_ARGS");
+    confirm("LAKE_EXPORT_ARGS");
+    confirm("CMAKE_OPTIONS");
     let staging = staging_dir();
     let associations = generate(&staging);
     let stale = stale(&associations);

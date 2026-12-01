@@ -67,14 +67,14 @@ pub(crate) unsafe fn table<'a>(
     spec: SpecBlock,
     table: *const u16,
     len: usize,
-    k: u8,
+    manylut_count_log2: u8,
 ) -> Result<&'a [u16], zhc_status> {
     let data_size = spec.data_size();
-    if data_size < k {
+    if data_size < manylut_count_log2 {
         return Err(zhc_status::ZHC_ERR_INVALID_ARGUMENT);
     }
     check(table)?;
-    if len != 1usize << (data_size - k) {
+    if len != 1usize << (data_size - manylut_count_log2) {
         return Err(zhc_status::ZHC_ERR_INVALID_ARGUMENT);
     }
     let table = unsafe { std::slice::from_raw_parts(table, len) };
@@ -88,11 +88,10 @@ pub(crate) unsafe fn write_ct_boxes<const N: usize>(
     out: *mut *mut zhc_ciphertext_block,
     blocks: [CiphertextBlock; N],
 ) -> Result<(), zhc_status> {
-    if out.is_null() {
-        return Err(zhc_status::ZHC_ERR_NULL_POINTER);
-    }
-    for (i, block) in blocks.into_iter().enumerate() {
-        unsafe { write_box(out.add(i), zhc_ciphertext_block(block)) }?;
+    check(out)?;
+    let out = unsafe { std::slice::from_raw_parts_mut(out, N) };
+    for (slot, block) in out.iter_mut().zip(blocks) {
+        *slot = Box::into_raw(Box::new(zhc_ciphertext_block(block)));
     }
     Ok(())
 }
