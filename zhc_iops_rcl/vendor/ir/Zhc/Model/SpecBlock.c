@@ -64,6 +64,8 @@ LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_instReprSpecBlock_repr___boxed(l
 static const lean_closure_object lp_zhc__lean_Zhc_Model_instReprSpecBlock___closed__0_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_closure_object) + sizeof(void*)*0, .m_other = 0, .m_tag = 245}, .m_fun = (void*)lp_zhc__lean_Zhc_Model_instReprSpecBlock_repr___boxed, .m_arity = 2, .m_num_fixed = 0, .m_objs = {} };
 static const lean_object* lp_zhc__lean_Zhc_Model_instReprSpecBlock___closed__0 = (const lean_object*)&lp_zhc__lean_Zhc_Model_instReprSpecBlock___closed__0_value;
 LEAN_EXPORT const lean_object* lp_zhc__lean_Zhc_Model_instReprSpecBlock = (const lean_object*)&lp_zhc__lean_Zhc_Model_instReprSpecBlock___closed__0_value;
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_SpecBlock_paddingSize___redArg();
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_SpecBlock_paddingSize___redArg___boxed(lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_SpecBlock_paddingSize(lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_SpecBlock_paddingSize___boxed(lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_SpecBlock_dataSize(lean_object*);
@@ -280,7 +282,7 @@ lean_dec(v_prec_94_);
 return v_res_95_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_SpecBlock_paddingSize(lean_object* v___self_98_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_SpecBlock_paddingSize___redArg(){
 _start:
 {
 lean_object* v___x_99_; 
@@ -288,52 +290,68 @@ v___x_99_ = lean_unsigned_to_nat(1u);
 return v___x_99_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_SpecBlock_paddingSize___boxed(lean_object* v___self_100_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_SpecBlock_paddingSize___redArg___boxed(lean_object* v___dummy_100_){
 _start:
 {
 lean_object* v_res_101_; 
-v_res_101_ = lp_zhc__lean_Zhc_Model_SpecBlock_paddingSize(v___self_100_);
-lean_dec_ref(v___self_100_);
+v_res_101_ = lp_zhc__lean_Zhc_Model_SpecBlock_paddingSize___redArg();
 return v_res_101_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_SpecBlock_dataSize(lean_object* v_self_102_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_SpecBlock_paddingSize(lean_object* v___self_102_){
 _start:
 {
-lean_object* v_carrySize_103_; lean_object* v_messageSize_104_; lean_object* v___x_105_; 
-v_carrySize_103_ = lean_ctor_get(v_self_102_, 0);
-v_messageSize_104_ = lean_ctor_get(v_self_102_, 1);
-v___x_105_ = lean_nat_add(v_carrySize_103_, v_messageSize_104_);
-return v___x_105_;
+lean_object* v___x_103_; 
+v___x_103_ = lean_unsigned_to_nat(1u);
+return v___x_103_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_SpecBlock_dataSize___boxed(lean_object* v_self_106_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_SpecBlock_paddingSize___boxed(lean_object* v___self_104_){
 _start:
 {
-lean_object* v_res_107_; 
-v_res_107_ = lp_zhc__lean_Zhc_Model_SpecBlock_dataSize(v_self_106_);
-lean_dec_ref(v_self_106_);
-return v_res_107_;
+lean_object* v_res_105_; 
+v_res_105_ = lp_zhc__lean_Zhc_Model_SpecBlock_paddingSize(v___self_104_);
+lean_dec_ref(v___self_104_);
+return v_res_105_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_SpecBlock_completeSize(lean_object* v_self_108_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_SpecBlock_dataSize(lean_object* v_self_106_){
 _start:
 {
-lean_object* v___x_109_; lean_object* v___x_110_; lean_object* v___x_111_; 
-v___x_109_ = lp_zhc__lean_Zhc_Model_SpecBlock_dataSize(v_self_108_);
-v___x_110_ = lean_unsigned_to_nat(1u);
-v___x_111_ = lean_nat_add(v___x_109_, v___x_110_);
-lean_dec(v___x_109_);
-return v___x_111_;
+lean_object* v_carrySize_107_; lean_object* v_messageSize_108_; lean_object* v___x_109_; 
+v_carrySize_107_ = lean_ctor_get(v_self_106_, 0);
+v_messageSize_108_ = lean_ctor_get(v_self_106_, 1);
+v___x_109_ = lean_nat_add(v_carrySize_107_, v_messageSize_108_);
+return v___x_109_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_SpecBlock_completeSize___boxed(lean_object* v_self_112_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_SpecBlock_dataSize___boxed(lean_object* v_self_110_){
 _start:
 {
-lean_object* v_res_113_; 
-v_res_113_ = lp_zhc__lean_Zhc_Model_SpecBlock_completeSize(v_self_112_);
-lean_dec_ref(v_self_112_);
-return v_res_113_;
+lean_object* v_res_111_; 
+v_res_111_ = lp_zhc__lean_Zhc_Model_SpecBlock_dataSize(v_self_110_);
+lean_dec_ref(v_self_110_);
+return v_res_111_;
+}
+}
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_SpecBlock_completeSize(lean_object* v_self_112_){
+_start:
+{
+lean_object* v___x_113_; lean_object* v___x_114_; lean_object* v___x_115_; 
+v___x_113_ = lp_zhc__lean_Zhc_Model_SpecBlock_dataSize(v_self_112_);
+v___x_114_ = lean_unsigned_to_nat(1u);
+v___x_115_ = lean_nat_add(v___x_113_, v___x_114_);
+lean_dec(v___x_113_);
+return v___x_115_;
+}
+}
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_SpecBlock_completeSize___boxed(lean_object* v_self_116_){
+_start:
+{
+lean_object* v_res_117_; 
+v_res_117_ = lp_zhc__lean_Zhc_Model_SpecBlock_completeSize(v_self_116_);
+lean_dec_ref(v_self_116_);
+return v_res_117_;
 }
 }
 lean_object* initialize_Init(uint8_t builtin);

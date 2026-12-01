@@ -58,8 +58,12 @@ LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_instReprSpecInteger_repr___redAr
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_instReprSpecInteger_repr(lean_object*, lean_object*, lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_instReprSpecInteger_repr___boxed(lean_object*, lean_object*, lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_instReprSpecInteger(lean_object*);
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_instInhabitedSpecInteger_default___redArg();
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_instInhabitedSpecInteger_default___redArg___boxed(lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_instInhabitedSpecInteger_default(lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_instInhabitedSpecInteger_default___boxed(lean_object*);
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_instInhabitedSpecInteger___redArg();
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_instInhabitedSpecInteger___redArg___boxed(lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_instInhabitedSpecInteger(lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_instInhabitedSpecInteger___boxed(lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_SpecInteger_intSize(lean_object*, lean_object*);
@@ -235,7 +239,7 @@ lean_closure_set(v___x_82_, 0, v_sb_81_);
 return v___x_82_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_instInhabitedSpecInteger_default(lean_object* v_sb_83_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_instInhabitedSpecInteger_default___redArg(){
 _start:
 {
 lean_object* v___x_84_; 
@@ -243,16 +247,15 @@ v___x_84_ = lean_unsigned_to_nat(0u);
 return v___x_84_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_instInhabitedSpecInteger_default___boxed(lean_object* v_sb_85_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_instInhabitedSpecInteger_default___redArg___boxed(lean_object* v___dummy_85_){
 _start:
 {
 lean_object* v_res_86_; 
-v_res_86_ = lp_zhc__lean_Zhc_Model_instInhabitedSpecInteger_default(v_sb_85_);
-lean_dec_ref(v_sb_85_);
+v_res_86_ = lp_zhc__lean_Zhc_Model_instInhabitedSpecInteger_default___redArg();
 return v_res_86_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_instInhabitedSpecInteger(lean_object* v_a_87_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_instInhabitedSpecInteger_default(lean_object* v_sb_87_){
 _start:
 {
 lean_object* v___x_88_; 
@@ -260,67 +263,100 @@ v___x_88_ = lean_unsigned_to_nat(0u);
 return v___x_88_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_instInhabitedSpecInteger___boxed(lean_object* v_a_89_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_instInhabitedSpecInteger_default___boxed(lean_object* v_sb_89_){
 _start:
 {
 lean_object* v_res_90_; 
-v_res_90_ = lp_zhc__lean_Zhc_Model_instInhabitedSpecInteger(v_a_89_);
-lean_dec_ref(v_a_89_);
+v_res_90_ = lp_zhc__lean_Zhc_Model_instInhabitedSpecInteger_default(v_sb_89_);
+lean_dec_ref(v_sb_89_);
 return v_res_90_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_SpecInteger_intSize(lean_object* v_sb_91_, lean_object* v_self_92_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_instInhabitedSpecInteger___redArg(){
 _start:
 {
-lean_object* v_messageSize_93_; lean_object* v___x_94_; 
-v_messageSize_93_ = lean_ctor_get(v_sb_91_, 1);
-v___x_94_ = lean_nat_mul(v_self_92_, v_messageSize_93_);
-return v___x_94_;
+lean_object* v___x_92_; 
+v___x_92_ = lean_unsigned_to_nat(0u);
+return v___x_92_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_SpecInteger_intSize___boxed(lean_object* v_sb_95_, lean_object* v_self_96_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_instInhabitedSpecInteger___redArg___boxed(lean_object* v___dummy_93_){
 _start:
 {
-lean_object* v_res_97_; 
-v_res_97_ = lp_zhc__lean_Zhc_Model_SpecInteger_intSize(v_sb_95_, v_self_96_);
-lean_dec(v_self_96_);
-lean_dec_ref(v_sb_95_);
-return v_res_97_;
+lean_object* v_res_94_; 
+v_res_94_ = lp_zhc__lean_Zhc_Model_instInhabitedSpecInteger___redArg();
+return v_res_94_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_SpecInteger_ofIntSize_x3f(lean_object* v_sb_98_, lean_object* v_intSize_99_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_instInhabitedSpecInteger(lean_object* v_a_95_){
 _start:
 {
-lean_object* v_messageSize_100_; lean_object* v___x_101_; lean_object* v___x_102_; uint8_t v___x_103_; 
-v_messageSize_100_ = lean_ctor_get(v_sb_98_, 1);
-v___x_101_ = lean_nat_mod(v_intSize_99_, v_messageSize_100_);
-v___x_102_ = lean_unsigned_to_nat(0u);
-v___x_103_ = lean_nat_dec_eq(v___x_101_, v___x_102_);
-lean_dec(v___x_101_);
-if (v___x_103_ == 0)
+lean_object* v___x_96_; 
+v___x_96_ = lean_unsigned_to_nat(0u);
+return v___x_96_;
+}
+}
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_instInhabitedSpecInteger___boxed(lean_object* v_a_97_){
+_start:
 {
-lean_object* v___x_104_; 
-v___x_104_ = lean_box(0);
-return v___x_104_;
+lean_object* v_res_98_; 
+v_res_98_ = lp_zhc__lean_Zhc_Model_instInhabitedSpecInteger(v_a_97_);
+lean_dec_ref(v_a_97_);
+return v_res_98_;
+}
+}
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_SpecInteger_intSize(lean_object* v_sb_99_, lean_object* v_self_100_){
+_start:
+{
+lean_object* v_messageSize_101_; lean_object* v___x_102_; 
+v_messageSize_101_ = lean_ctor_get(v_sb_99_, 1);
+v___x_102_ = lean_nat_mul(v_self_100_, v_messageSize_101_);
+return v___x_102_;
+}
+}
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_SpecInteger_intSize___boxed(lean_object* v_sb_103_, lean_object* v_self_104_){
+_start:
+{
+lean_object* v_res_105_; 
+v_res_105_ = lp_zhc__lean_Zhc_Model_SpecInteger_intSize(v_sb_103_, v_self_104_);
+lean_dec(v_self_104_);
+lean_dec_ref(v_sb_103_);
+return v_res_105_;
+}
+}
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_SpecInteger_ofIntSize_x3f(lean_object* v_sb_106_, lean_object* v_intSize_107_){
+_start:
+{
+lean_object* v_messageSize_108_; lean_object* v___x_109_; lean_object* v___x_110_; uint8_t v___x_111_; 
+v_messageSize_108_ = lean_ctor_get(v_sb_106_, 1);
+v___x_109_ = lean_nat_mod(v_intSize_107_, v_messageSize_108_);
+v___x_110_ = lean_unsigned_to_nat(0u);
+v___x_111_ = lean_nat_dec_eq(v___x_109_, v___x_110_);
+lean_dec(v___x_109_);
+if (v___x_111_ == 0)
+{
+lean_object* v___x_112_; 
+v___x_112_ = lean_box(0);
+return v___x_112_;
 }
 else
 {
-lean_object* v___x_105_; lean_object* v___x_106_; 
-v___x_105_ = lean_nat_div(v_intSize_99_, v_messageSize_100_);
-v___x_106_ = lean_alloc_ctor(1, 1, 0);
-lean_ctor_set(v___x_106_, 0, v___x_105_);
-return v___x_106_;
+lean_object* v___x_113_; lean_object* v___x_114_; 
+v___x_113_ = lean_nat_div(v_intSize_107_, v_messageSize_108_);
+v___x_114_ = lean_alloc_ctor(1, 1, 0);
+lean_ctor_set(v___x_114_, 0, v___x_113_);
+return v___x_114_;
 }
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_SpecInteger_ofIntSize_x3f___boxed(lean_object* v_sb_107_, lean_object* v_intSize_108_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_SpecInteger_ofIntSize_x3f___boxed(lean_object* v_sb_115_, lean_object* v_intSize_116_){
 _start:
 {
-lean_object* v_res_109_; 
-v_res_109_ = lp_zhc__lean_Zhc_Model_SpecInteger_ofIntSize_x3f(v_sb_107_, v_intSize_108_);
-lean_dec(v_intSize_108_);
-lean_dec_ref(v_sb_107_);
-return v_res_109_;
+lean_object* v_res_117_; 
+v_res_117_ = lp_zhc__lean_Zhc_Model_SpecInteger_ofIntSize_x3f(v_sb_115_, v_intSize_116_);
+lean_dec(v_intSize_116_);
+lean_dec_ref(v_sb_115_);
+return v_res_117_;
 }
 }
 lean_object* initialize_Init(uint8_t builtin);

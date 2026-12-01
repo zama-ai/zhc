@@ -1,7 +1,7 @@
 .PHONY: all-test all-big-test all-fmt-check all-check \
 	zhc-test zhc-big-test zhc-brrr zhc-update-expects zhc-fmt zhc-fmt-check zhc-mem-topo zhc-check \
 	zhc-bench zhc-bench-export zhc-bench-diff zhc-bench-compile zhc-analyze zhc-profile \
-	lean-extern-libs lean-update-ffi lean-check-ffi lean-test \
+	lean-extern-libs lean-update-ffi lean-test lean-check \
 	vm-test vm-check vm-bench vm-throughput vm-throughput-verify vm-microbench vm-profile-throughput vm-profile
 
 # Wall-clock seconds the profiled bench_vm run loops for (override: make vm-profile SECS=30).
@@ -14,7 +14,7 @@ all-big-test:
 
 all-fmt-check: zhc-fmt-check
 
-all-check: zhc-check lean-check-ffi
+all-check: zhc-check lean-check
 
 lean-extern-libs:
 	cd zhc_lean && lake build libzhc_lean_shim:shared libzhc_iops_lcr:shared
@@ -22,11 +22,12 @@ lean-extern-libs:
 lean-update-ffi: lean-extern-libs
 	cargo run --locked -p zhc_scripts --bin generate_lean
 
-lean-check-ffi: lean-extern-libs
-	cargo test --locked -p zhc_scripts --bin generate_lean -- --ignored --nocapture generated_files_are_up_to_date
-
 lean-test: lean-extern-libs
 	cd zhc_lean && lake test
+
+lean-check: lean-extern-libs
+	cargo test --locked -p zhc_scripts --bin generate_lean -- --ignored --nocapture generated_files_are_up_to_date
+	cd zhc_lean && lake check --inadvisably-no-sandbox
 
 zhc-test:
 	cargo test --locked --release

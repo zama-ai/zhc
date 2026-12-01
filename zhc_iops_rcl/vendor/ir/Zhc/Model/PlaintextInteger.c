@@ -114,6 +114,8 @@ LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_PlaintextInteger_toNat___redArg(
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_PlaintextInteger_toNat___redArg___boxed(lean_object*, lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_PlaintextInteger_toNat(lean_object*, lean_object*, lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_PlaintextInteger_toNat___boxed(lean_object*, lean_object*, lean_object*);
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_PlaintextInteger_instClean___redArg();
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_PlaintextInteger_instClean___redArg___boxed(lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_PlaintextInteger_instClean(lean_object*, lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_PlaintextInteger_instClean___boxed(lean_object*, lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_PlaintextInteger_getBlock___redArg(lean_object*, lean_object*);
@@ -691,87 +693,103 @@ lean_dec_ref(v_sb_249_);
 return v_res_252_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_PlaintextInteger_instClean(lean_object* v_sb_253_, lean_object* v_si_254_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_PlaintextInteger_instClean___redArg(){
 _start:
 {
-lean_object* v___x_255_; 
-v___x_255_ = lean_box(0);
-return v___x_255_;
+lean_object* v___x_254_; 
+v___x_254_ = lean_box(0);
+return v___x_254_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_PlaintextInteger_instClean___boxed(lean_object* v_sb_256_, lean_object* v_si_257_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_PlaintextInteger_instClean___redArg___boxed(lean_object* v___dummy_255_){
 _start:
 {
-lean_object* v_res_258_; 
-v_res_258_ = lp_zhc__lean_Zhc_Model_PlaintextInteger_instClean(v_sb_256_, v_si_257_);
-lean_dec(v_si_257_);
-lean_dec_ref(v_sb_256_);
-return v_res_258_;
+lean_object* v_res_256_; 
+v_res_256_ = lp_zhc__lean_Zhc_Model_PlaintextInteger_instClean___redArg();
+return v_res_256_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_PlaintextInteger_getBlock___redArg(lean_object* v_self_259_, lean_object* v_ith_260_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_PlaintextInteger_instClean(lean_object* v_sb_257_, lean_object* v_si_258_){
 _start:
 {
-lean_object* v___x_261_; 
-v___x_261_ = l_List_get___redArg(v_self_259_, v_ith_260_);
-return v___x_261_;
+lean_object* v___x_259_; 
+v___x_259_ = lean_box(0);
+return v___x_259_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_PlaintextInteger_getBlock___redArg___boxed(lean_object* v_self_262_, lean_object* v_ith_263_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_PlaintextInteger_instClean___boxed(lean_object* v_sb_260_, lean_object* v_si_261_){
 _start:
 {
-lean_object* v_res_264_; 
-v_res_264_ = lp_zhc__lean_Zhc_Model_PlaintextInteger_getBlock___redArg(v_self_262_, v_ith_263_);
-lean_dec(v_self_262_);
-return v_res_264_;
+lean_object* v_res_262_; 
+v_res_262_ = lp_zhc__lean_Zhc_Model_PlaintextInteger_instClean(v_sb_260_, v_si_261_);
+lean_dec(v_si_261_);
+lean_dec_ref(v_sb_260_);
+return v_res_262_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_PlaintextInteger_getBlock(lean_object* v_sb_265_, lean_object* v_si_266_, lean_object* v_self_267_, lean_object* v_ith_268_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_PlaintextInteger_getBlock___redArg(lean_object* v_self_263_, lean_object* v_ith_264_){
 _start:
 {
-lean_object* v___x_269_; 
-v___x_269_ = l_List_get___redArg(v_self_267_, v_ith_268_);
-return v___x_269_;
+lean_object* v___x_265_; 
+v___x_265_ = l_List_get___redArg(v_self_263_, v_ith_264_);
+return v___x_265_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_PlaintextInteger_getBlock___boxed(lean_object* v_sb_270_, lean_object* v_si_271_, lean_object* v_self_272_, lean_object* v_ith_273_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_PlaintextInteger_getBlock___redArg___boxed(lean_object* v_self_266_, lean_object* v_ith_267_){
 _start:
 {
-lean_object* v_res_274_; 
-v_res_274_ = lp_zhc__lean_Zhc_Model_PlaintextInteger_getBlock(v_sb_270_, v_si_271_, v_self_272_, v_ith_273_);
-lean_dec(v_self_272_);
-lean_dec(v_si_271_);
-lean_dec_ref(v_sb_270_);
-return v_res_274_;
+lean_object* v_res_268_; 
+v_res_268_ = lp_zhc__lean_Zhc_Model_PlaintextInteger_getBlock___redArg(v_self_266_, v_ith_267_);
+lean_dec(v_self_266_);
+return v_res_268_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_PlaintextInteger_setBlock___redArg(lean_object* v_self_277_, lean_object* v_ith_278_, lean_object* v_block_279_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_PlaintextInteger_getBlock(lean_object* v_sb_269_, lean_object* v_si_270_, lean_object* v_self_271_, lean_object* v_ith_272_){
 _start:
 {
-lean_object* v___x_280_; lean_object* v___x_281_; 
-v___x_280_ = ((lean_object*)(lp_zhc__lean_Zhc_Model_PlaintextInteger_setBlock___redArg___closed__0));
-lean_inc(v_self_277_);
-v___x_281_ = l___private_Init_Data_List_Impl_0__List_setTR_go___redArg(v_self_277_, v_block_279_, v_self_277_, v_ith_278_, v___x_280_);
-lean_dec(v_self_277_);
-return v___x_281_;
+lean_object* v___x_273_; 
+v___x_273_ = l_List_get___redArg(v_self_271_, v_ith_272_);
+return v___x_273_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_PlaintextInteger_setBlock(lean_object* v_sb_282_, lean_object* v_si_283_, lean_object* v_self_284_, lean_object* v_ith_285_, lean_object* v_block_286_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_PlaintextInteger_getBlock___boxed(lean_object* v_sb_274_, lean_object* v_si_275_, lean_object* v_self_276_, lean_object* v_ith_277_){
 _start:
 {
-lean_object* v___x_287_; 
-v___x_287_ = lp_zhc__lean_Zhc_Model_PlaintextInteger_setBlock___redArg(v_self_284_, v_ith_285_, v_block_286_);
-return v___x_287_;
+lean_object* v_res_278_; 
+v_res_278_ = lp_zhc__lean_Zhc_Model_PlaintextInteger_getBlock(v_sb_274_, v_si_275_, v_self_276_, v_ith_277_);
+lean_dec(v_self_276_);
+lean_dec(v_si_275_);
+lean_dec_ref(v_sb_274_);
+return v_res_278_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_PlaintextInteger_setBlock___boxed(lean_object* v_sb_288_, lean_object* v_si_289_, lean_object* v_self_290_, lean_object* v_ith_291_, lean_object* v_block_292_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_PlaintextInteger_setBlock___redArg(lean_object* v_self_281_, lean_object* v_ith_282_, lean_object* v_block_283_){
 _start:
 {
-lean_object* v_res_293_; 
-v_res_293_ = lp_zhc__lean_Zhc_Model_PlaintextInteger_setBlock(v_sb_288_, v_si_289_, v_self_290_, v_ith_291_, v_block_292_);
-lean_dec(v_si_289_);
-lean_dec_ref(v_sb_288_);
-return v_res_293_;
+lean_object* v___x_284_; lean_object* v___x_285_; 
+v___x_284_ = ((lean_object*)(lp_zhc__lean_Zhc_Model_PlaintextInteger_setBlock___redArg___closed__0));
+lean_inc(v_self_281_);
+v___x_285_ = l___private_Init_Data_List_Impl_0__List_setTR_go___redArg(v_self_281_, v_block_283_, v_self_281_, v_ith_282_, v___x_284_);
+lean_dec(v_self_281_);
+return v___x_285_;
+}
+}
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_PlaintextInteger_setBlock(lean_object* v_sb_286_, lean_object* v_si_287_, lean_object* v_self_288_, lean_object* v_ith_289_, lean_object* v_block_290_){
+_start:
+{
+lean_object* v___x_291_; 
+v___x_291_ = lp_zhc__lean_Zhc_Model_PlaintextInteger_setBlock___redArg(v_self_288_, v_ith_289_, v_block_290_);
+return v___x_291_;
+}
+}
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_PlaintextInteger_setBlock___boxed(lean_object* v_sb_292_, lean_object* v_si_293_, lean_object* v_self_294_, lean_object* v_ith_295_, lean_object* v_block_296_){
+_start:
+{
+lean_object* v_res_297_; 
+v_res_297_ = lp_zhc__lean_Zhc_Model_PlaintextInteger_setBlock(v_sb_292_, v_si_293_, v_self_294_, v_ith_295_, v_block_296_);
+lean_dec(v_si_293_);
+lean_dec_ref(v_sb_292_);
+return v_res_297_;
 }
 }
 lean_object* initialize_Init(uint8_t builtin);

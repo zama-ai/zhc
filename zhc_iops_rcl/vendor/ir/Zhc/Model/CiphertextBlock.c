@@ -92,10 +92,6 @@ LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextBlock_listToNat(lean_o
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextBlock_listToNat___boxed(lean_object*, lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextBlock_digits(lean_object*, lean_object*, lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextBlock_digits___boxed(lean_object*, lean_object*, lean_object*);
-LEAN_EXPORT lean_object* lp_zhc__lean___private_Zhc_Model_CiphertextBlock_0__Zhc_Model_CiphertextBlock_digits_match__1_splitter___redArg(lean_object*, lean_object*, lean_object*);
-LEAN_EXPORT lean_object* lp_zhc__lean___private_Zhc_Model_CiphertextBlock_0__Zhc_Model_CiphertextBlock_digits_match__1_splitter___redArg___boxed(lean_object*, lean_object*, lean_object*);
-LEAN_EXPORT lean_object* lp_zhc__lean___private_Zhc_Model_CiphertextBlock_0__Zhc_Model_CiphertextBlock_digits_match__1_splitter(lean_object*, lean_object*, lean_object*, lean_object*);
-LEAN_EXPORT lean_object* lp_zhc__lean___private_Zhc_Model_CiphertextBlock_0__Zhc_Model_CiphertextBlock_digits_match__1_splitter___boxed(lean_object*, lean_object*, lean_object*, lean_object*);
 LEAN_EXPORT uint8_t lp_zhc__lean_Zhc_Model_instDecidableEqCiphertextBlock_decEq___redArg(lean_object* v_x_1_, lean_object* v_x_2_){
 _start:
 {
@@ -626,74 +622,6 @@ lean_dec(v_v_219_);
 lean_dec(v_n_218_);
 lean_dec_ref(v_sb_217_);
 return v_res_220_;
-}
-}
-LEAN_EXPORT lean_object* lp_zhc__lean___private_Zhc_Model_CiphertextBlock_0__Zhc_Model_CiphertextBlock_digits_match__1_splitter___redArg(lean_object* v_n_221_, lean_object* v_h__1_222_, lean_object* v_h__2_223_){
-_start:
-{
-lean_object* v_zero_224_; uint8_t v_isZero_225_; 
-v_zero_224_ = lean_unsigned_to_nat(0u);
-v_isZero_225_ = lean_nat_dec_eq(v_n_221_, v_zero_224_);
-if (v_isZero_225_ == 1)
-{
-lean_object* v___x_226_; lean_object* v___x_227_; 
-lean_dec(v_h__2_223_);
-v___x_226_ = lean_box(0);
-v___x_227_ = lean_apply_1(v_h__1_222_, v___x_226_);
-return v___x_227_;
-}
-else
-{
-lean_object* v_one_228_; lean_object* v_n_229_; lean_object* v___x_230_; 
-lean_dec(v_h__1_222_);
-v_one_228_ = lean_unsigned_to_nat(1u);
-v_n_229_ = lean_nat_sub(v_n_221_, v_one_228_);
-v___x_230_ = lean_apply_1(v_h__2_223_, v_n_229_);
-return v___x_230_;
-}
-}
-}
-LEAN_EXPORT lean_object* lp_zhc__lean___private_Zhc_Model_CiphertextBlock_0__Zhc_Model_CiphertextBlock_digits_match__1_splitter___redArg___boxed(lean_object* v_n_231_, lean_object* v_h__1_232_, lean_object* v_h__2_233_){
-_start:
-{
-lean_object* v_res_234_; 
-v_res_234_ = lp_zhc__lean___private_Zhc_Model_CiphertextBlock_0__Zhc_Model_CiphertextBlock_digits_match__1_splitter___redArg(v_n_231_, v_h__1_232_, v_h__2_233_);
-lean_dec(v_n_231_);
-return v_res_234_;
-}
-}
-LEAN_EXPORT lean_object* lp_zhc__lean___private_Zhc_Model_CiphertextBlock_0__Zhc_Model_CiphertextBlock_digits_match__1_splitter(lean_object* v_motive_235_, lean_object* v_n_236_, lean_object* v_h__1_237_, lean_object* v_h__2_238_){
-_start:
-{
-lean_object* v_zero_239_; uint8_t v_isZero_240_; 
-v_zero_239_ = lean_unsigned_to_nat(0u);
-v_isZero_240_ = lean_nat_dec_eq(v_n_236_, v_zero_239_);
-if (v_isZero_240_ == 1)
-{
-lean_object* v___x_241_; lean_object* v___x_242_; 
-lean_dec(v_h__2_238_);
-v___x_241_ = lean_box(0);
-v___x_242_ = lean_apply_1(v_h__1_237_, v___x_241_);
-return v___x_242_;
-}
-else
-{
-lean_object* v_one_243_; lean_object* v_n_244_; lean_object* v___x_245_; 
-lean_dec(v_h__1_237_);
-v_one_243_ = lean_unsigned_to_nat(1u);
-v_n_244_ = lean_nat_sub(v_n_236_, v_one_243_);
-v___x_245_ = lean_apply_1(v_h__2_238_, v_n_244_);
-return v___x_245_;
-}
-}
-}
-LEAN_EXPORT lean_object* lp_zhc__lean___private_Zhc_Model_CiphertextBlock_0__Zhc_Model_CiphertextBlock_digits_match__1_splitter___boxed(lean_object* v_motive_246_, lean_object* v_n_247_, lean_object* v_h__1_248_, lean_object* v_h__2_249_){
-_start:
-{
-lean_object* v_res_250_; 
-v_res_250_ = lp_zhc__lean___private_Zhc_Model_CiphertextBlock_0__Zhc_Model_CiphertextBlock_digits_match__1_splitter(v_motive_246_, v_n_247_, v_h__1_248_, v_h__2_249_);
-lean_dec(v_n_247_);
-return v_res_250_;
 }
 }
 lean_object* initialize_Init(uint8_t builtin);

@@ -15,7 +15,6 @@ extern "C" {
 #endif
 lean_object* lp_zhc__lean_Zhc_Model_CiphertextBlock_digits(lean_object*, lean_object*, lean_object*);
 lean_object* lp_zhc__lean_Zhc_Model_Operators_ptSub(lean_object*, lean_object*, lean_object*);
-lean_object* lean_nat_mod(lean_object*, lean_object*);
 lean_object* lp_zhc__lean_Zhc_Model_Operators_mac(lean_object*, lean_object*, lean_object*, lean_object*);
 lean_object* lp_zhc__lean_Zhc_Model_Operators_sub(lean_object*, lean_object*, lean_object*);
 lean_object* lp_zhc__lean_Zhc_Model_Operators_subPt(lean_object*, lean_object*, lean_object*);
@@ -53,42 +52,12 @@ LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId_
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__11___boxed(lean_object*, lean_object*, lean_object*, lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__10(lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__10___boxed(lean_object*);
-static lean_once_cell_t lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__13___closed__0_once = LEAN_ONCE_CELL_INITIALIZER;
-static lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__13___closed__0;
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__13(lean_object*, lean_object*, lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__13___boxed(lean_object*, lean_object*, lean_object*);
-static lean_once_cell_t lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__12___closed__0_once = LEAN_ONCE_CELL_INITIALIZER;
-static lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__12___closed__0;
-static lean_once_cell_t lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__12___closed__1_once = LEAN_ONCE_CELL_INITIALIZER;
-static lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__12___closed__1;
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__12(lean_object*, lean_object*, lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__12___boxed(lean_object*, lean_object*, lean_object*);
-static lean_once_cell_t lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__14___closed__0_once = LEAN_ONCE_CELL_INITIALIZER;
-static lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__14___closed__0;
-static lean_once_cell_t lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__14___closed__1_once = LEAN_ONCE_CELL_INITIALIZER;
-static lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__14___closed__1;
-static lean_once_cell_t lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__14___closed__2_once = LEAN_ONCE_CELL_INITIALIZER;
-static lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__14___closed__2;
-static lean_once_cell_t lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__14___closed__3_once = LEAN_ONCE_CELL_INITIALIZER;
-static lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__14___closed__3;
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__14(lean_object*, lean_object*, lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__14___boxed(lean_object*, lean_object*, lean_object*);
-static lean_once_cell_t lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__0_once = LEAN_ONCE_CELL_INITIALIZER;
-static lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__0;
-static lean_once_cell_t lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__1_once = LEAN_ONCE_CELL_INITIALIZER;
-static lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__1;
-static lean_once_cell_t lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__2_once = LEAN_ONCE_CELL_INITIALIZER;
-static lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__2;
-static lean_once_cell_t lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__3_once = LEAN_ONCE_CELL_INITIALIZER;
-static lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__3;
-static lean_once_cell_t lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__4_once = LEAN_ONCE_CELL_INITIALIZER;
-static lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__4;
-static lean_once_cell_t lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__5_once = LEAN_ONCE_CELL_INITIALIZER;
-static lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__5;
-static lean_once_cell_t lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__6_once = LEAN_ONCE_CELL_INITIALIZER;
-static lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__6;
-static lean_once_cell_t lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__7_once = LEAN_ONCE_CELL_INITIALIZER;
-static lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__7;
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15(lean_object*, lean_object*, lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___boxed(lean_object*, lean_object*, lean_object*);
 static const lean_closure_object lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___closed__0_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_closure_object) + sizeof(void*)*0, .m_other = 0, .m_tag = 245}, .m_fun = (void*)lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__9___boxed, .m_arity = 3, .m_num_fixed = 0, .m_objs = {} };
@@ -98,10 +67,16 @@ static const lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId
 static const lean_closure_object lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___closed__2_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_closure_object) + sizeof(void*)*0, .m_other = 0, .m_tag = 245}, .m_fun = (void*)lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__10___boxed, .m_arity = 1, .m_num_fixed = 0, .m_objs = {} };
 static const lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___closed__2 = (const lean_object*)&lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___closed__2_value;
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId(lean_object*);
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanCtBoolId___redArg();
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanCtBoolId___redArg___boxed(lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanCtBoolId(lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanCtBoolId___boxed(lean_object*);
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanCtIntegerId___redArg();
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanCtIntegerId___redArg___boxed(lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanCtIntegerId(lean_object*, lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanCtIntegerId___boxed(lean_object*, lean_object*);
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanPtIntegerId___redArg();
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanPtIntegerId___redArg___boxed(lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanPtIntegerId(lean_object*, lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanPtIntegerId___boxed(lean_object*, lean_object*);
 static const lean_ctor_object lp_zhc__lean___private_Zhc_BlockAlgebra_Model_Instance_0__Zhc_BlockAlgebra_Model_smoke___closed__0_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*2 + 0, .m_other = 2, .m_tag = 0}, .m_objs = {((lean_object*)(((size_t)(2) << 1) | 1)),((lean_object*)(((size_t)(2) << 1) | 1))}};
@@ -336,446 +311,340 @@ lean_dec(v_b_93_);
 return v_res_94_;
 }
 }
-static lean_object* _init_lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__13___closed__0(void){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__13(lean_object* v_sb_95_, lean_object* v_lut_96_, lean_object* v_a_97_){
 _start:
 {
-lean_object* v___x_95_; lean_object* v___x_96_; lean_object* v___x_97_; 
-v___x_95_ = lean_unsigned_to_nat(1u);
-v___x_96_ = lean_unsigned_to_nat(0u);
-v___x_97_ = lean_nat_mod(v___x_96_, v___x_95_);
-return v___x_97_;
+lean_object* v___x_98_; lean_object* v___x_99_; 
+v___x_98_ = lean_unsigned_to_nat(0u);
+v___x_99_ = lp_zhc__lean_Zhc_Model_ManyLut_output(v_sb_95_, v___x_98_, v_lut_96_, v_a_97_, v___x_98_);
+return v___x_99_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__13(lean_object* v_sb_98_, lean_object* v_lut_99_, lean_object* v_a_100_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__13___boxed(lean_object* v_sb_100_, lean_object* v_lut_101_, lean_object* v_a_102_){
 _start:
 {
-lean_object* v___x_101_; lean_object* v___x_102_; lean_object* v___x_103_; 
-v___x_101_ = lean_unsigned_to_nat(0u);
-v___x_102_ = lean_obj_once(&lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__13___closed__0, &lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__13___closed__0_once, _init_lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__13___closed__0);
-v___x_103_ = lp_zhc__lean_Zhc_Model_ManyLut_output(v_sb_98_, v___x_101_, v_lut_99_, v_a_100_, v___x_102_);
-return v___x_103_;
+lean_object* v_res_103_; 
+v_res_103_ = lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__13(v_sb_100_, v_lut_101_, v_a_102_);
+lean_dec(v_a_102_);
+lean_dec_ref(v_sb_100_);
+return v_res_103_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__13___boxed(lean_object* v_sb_104_, lean_object* v_lut_105_, lean_object* v_a_106_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__12(lean_object* v_sb_104_, lean_object* v_lut_105_, lean_object* v_a_106_){
 _start:
 {
-lean_object* v_res_107_; 
-v_res_107_ = lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__13(v_sb_104_, v_lut_105_, v_a_106_);
-lean_dec(v_a_106_);
-lean_dec_ref(v_sb_104_);
-return v_res_107_;
+lean_object* v___x_107_; lean_object* v___x_108_; lean_object* v___x_109_; lean_object* v___x_110_; lean_object* v___x_111_; 
+v___x_107_ = lean_unsigned_to_nat(1u);
+v___x_108_ = lean_unsigned_to_nat(0u);
+lean_inc_ref(v_lut_105_);
+v___x_109_ = lp_zhc__lean_Zhc_Model_ManyLut_output(v_sb_104_, v___x_107_, v_lut_105_, v_a_106_, v___x_108_);
+v___x_110_ = lp_zhc__lean_Zhc_Model_ManyLut_output(v_sb_104_, v___x_107_, v_lut_105_, v_a_106_, v___x_107_);
+v___x_111_ = lean_alloc_ctor(0, 2, 0);
+lean_ctor_set(v___x_111_, 0, v___x_109_);
+lean_ctor_set(v___x_111_, 1, v___x_110_);
+return v___x_111_;
 }
 }
-static lean_object* _init_lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__12___closed__0(void){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__12___boxed(lean_object* v_sb_112_, lean_object* v_lut_113_, lean_object* v_a_114_){
 _start:
 {
-lean_object* v___x_108_; lean_object* v___x_109_; lean_object* v___x_110_; 
-v___x_108_ = lean_unsigned_to_nat(2u);
-v___x_109_ = lean_unsigned_to_nat(0u);
-v___x_110_ = lean_nat_mod(v___x_109_, v___x_108_);
-return v___x_110_;
+lean_object* v_res_115_; 
+v_res_115_ = lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__12(v_sb_112_, v_lut_113_, v_a_114_);
+lean_dec(v_a_114_);
+lean_dec_ref(v_sb_112_);
+return v_res_115_;
 }
 }
-static lean_object* _init_lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__12___closed__1(void){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__14(lean_object* v_sb_116_, lean_object* v_lut_117_, lean_object* v_a_118_){
 _start:
 {
-lean_object* v___x_111_; lean_object* v___x_112_; lean_object* v___x_113_; 
-v___x_111_ = lean_unsigned_to_nat(2u);
-v___x_112_ = lean_unsigned_to_nat(1u);
-v___x_113_ = lean_nat_mod(v___x_112_, v___x_111_);
-return v___x_113_;
-}
-}
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__12(lean_object* v_sb_114_, lean_object* v_lut_115_, lean_object* v_a_116_){
-_start:
-{
-lean_object* v___x_117_; lean_object* v___x_118_; lean_object* v___x_119_; lean_object* v___x_120_; lean_object* v___x_121_; lean_object* v___x_122_; 
-v___x_117_ = lean_unsigned_to_nat(1u);
-v___x_118_ = lean_obj_once(&lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__12___closed__0, &lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__12___closed__0_once, _init_lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__12___closed__0);
-lean_inc_ref(v_lut_115_);
-v___x_119_ = lp_zhc__lean_Zhc_Model_ManyLut_output(v_sb_114_, v___x_117_, v_lut_115_, v_a_116_, v___x_118_);
-v___x_120_ = lean_obj_once(&lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__12___closed__1, &lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__12___closed__1_once, _init_lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__12___closed__1);
-v___x_121_ = lp_zhc__lean_Zhc_Model_ManyLut_output(v_sb_114_, v___x_117_, v_lut_115_, v_a_116_, v___x_120_);
-v___x_122_ = lean_alloc_ctor(0, 2, 0);
-lean_ctor_set(v___x_122_, 0, v___x_119_);
-lean_ctor_set(v___x_122_, 1, v___x_121_);
-return v___x_122_;
-}
-}
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__12___boxed(lean_object* v_sb_123_, lean_object* v_lut_124_, lean_object* v_a_125_){
-_start:
-{
-lean_object* v_res_126_; 
-v_res_126_ = lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__12(v_sb_123_, v_lut_124_, v_a_125_);
-lean_dec(v_a_125_);
-lean_dec_ref(v_sb_123_);
-return v_res_126_;
-}
-}
-static lean_object* _init_lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__14___closed__0(void){
-_start:
-{
-lean_object* v___x_127_; lean_object* v___x_128_; lean_object* v___x_129_; 
-v___x_127_ = lean_unsigned_to_nat(4u);
-v___x_128_ = lean_unsigned_to_nat(0u);
-v___x_129_ = lean_nat_mod(v___x_128_, v___x_127_);
+lean_object* v___x_119_; lean_object* v___x_120_; lean_object* v___x_121_; lean_object* v___x_122_; lean_object* v___x_123_; lean_object* v___x_124_; lean_object* v___x_125_; lean_object* v___x_126_; lean_object* v___x_127_; lean_object* v___x_128_; lean_object* v___x_129_; 
+v___x_119_ = lean_unsigned_to_nat(2u);
+v___x_120_ = lean_unsigned_to_nat(0u);
+lean_inc_ref_n(v_lut_117_, 3);
+v___x_121_ = lp_zhc__lean_Zhc_Model_ManyLut_output(v_sb_116_, v___x_119_, v_lut_117_, v_a_118_, v___x_120_);
+v___x_122_ = lean_unsigned_to_nat(1u);
+v___x_123_ = lp_zhc__lean_Zhc_Model_ManyLut_output(v_sb_116_, v___x_119_, v_lut_117_, v_a_118_, v___x_122_);
+v___x_124_ = lp_zhc__lean_Zhc_Model_ManyLut_output(v_sb_116_, v___x_119_, v_lut_117_, v_a_118_, v___x_119_);
+v___x_125_ = lean_unsigned_to_nat(3u);
+v___x_126_ = lp_zhc__lean_Zhc_Model_ManyLut_output(v_sb_116_, v___x_119_, v_lut_117_, v_a_118_, v___x_125_);
+v___x_127_ = lean_alloc_ctor(0, 2, 0);
+lean_ctor_set(v___x_127_, 0, v___x_124_);
+lean_ctor_set(v___x_127_, 1, v___x_126_);
+v___x_128_ = lean_alloc_ctor(0, 2, 0);
+lean_ctor_set(v___x_128_, 0, v___x_123_);
+lean_ctor_set(v___x_128_, 1, v___x_127_);
+v___x_129_ = lean_alloc_ctor(0, 2, 0);
+lean_ctor_set(v___x_129_, 0, v___x_121_);
+lean_ctor_set(v___x_129_, 1, v___x_128_);
 return v___x_129_;
 }
 }
-static lean_object* _init_lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__14___closed__1(void){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__14___boxed(lean_object* v_sb_130_, lean_object* v_lut_131_, lean_object* v_a_132_){
 _start:
 {
-lean_object* v___x_130_; lean_object* v___x_131_; lean_object* v___x_132_; 
-v___x_130_ = lean_unsigned_to_nat(4u);
-v___x_131_ = lean_unsigned_to_nat(1u);
-v___x_132_ = lean_nat_mod(v___x_131_, v___x_130_);
-return v___x_132_;
+lean_object* v_res_133_; 
+v_res_133_ = lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__14(v_sb_130_, v_lut_131_, v_a_132_);
+lean_dec(v_a_132_);
+lean_dec_ref(v_sb_130_);
+return v_res_133_;
 }
 }
-static lean_object* _init_lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__14___closed__2(void){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15(lean_object* v_sb_134_, lean_object* v_lut_135_, lean_object* v_a_136_){
 _start:
 {
-lean_object* v___x_133_; lean_object* v___x_134_; lean_object* v___x_135_; 
-v___x_133_ = lean_unsigned_to_nat(4u);
-v___x_134_ = lean_unsigned_to_nat(2u);
-v___x_135_ = lean_nat_mod(v___x_134_, v___x_133_);
-return v___x_135_;
-}
-}
-static lean_object* _init_lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__14___closed__3(void){
-_start:
-{
-lean_object* v___x_136_; lean_object* v___x_137_; lean_object* v___x_138_; 
-v___x_136_ = lean_unsigned_to_nat(4u);
+lean_object* v___x_137_; lean_object* v___x_138_; lean_object* v___x_139_; lean_object* v___x_140_; lean_object* v___x_141_; lean_object* v___x_142_; lean_object* v___x_143_; lean_object* v___x_144_; lean_object* v___x_145_; lean_object* v___x_146_; lean_object* v___x_147_; lean_object* v___x_148_; lean_object* v___x_149_; lean_object* v___x_150_; lean_object* v___x_151_; lean_object* v___x_152_; lean_object* v___x_153_; lean_object* v___x_154_; lean_object* v___x_155_; lean_object* v___x_156_; lean_object* v___x_157_; lean_object* v___x_158_; lean_object* v___x_159_; 
 v___x_137_ = lean_unsigned_to_nat(3u);
-v___x_138_ = lean_nat_mod(v___x_137_, v___x_136_);
-return v___x_138_;
-}
-}
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__14(lean_object* v_sb_139_, lean_object* v_lut_140_, lean_object* v_a_141_){
-_start:
-{
-lean_object* v___x_142_; lean_object* v___x_143_; lean_object* v___x_144_; lean_object* v___x_145_; lean_object* v___x_146_; lean_object* v___x_147_; lean_object* v___x_148_; lean_object* v___x_149_; lean_object* v___x_150_; lean_object* v___x_151_; lean_object* v___x_152_; lean_object* v___x_153_; 
+v___x_138_ = lean_unsigned_to_nat(0u);
+lean_inc_ref_n(v_lut_135_, 7);
+v___x_139_ = lp_zhc__lean_Zhc_Model_ManyLut_output(v_sb_134_, v___x_137_, v_lut_135_, v_a_136_, v___x_138_);
+v___x_140_ = lean_unsigned_to_nat(1u);
+v___x_141_ = lp_zhc__lean_Zhc_Model_ManyLut_output(v_sb_134_, v___x_137_, v_lut_135_, v_a_136_, v___x_140_);
 v___x_142_ = lean_unsigned_to_nat(2u);
-v___x_143_ = lean_obj_once(&lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__14___closed__0, &lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__14___closed__0_once, _init_lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__14___closed__0);
-lean_inc_ref_n(v_lut_140_, 3);
-v___x_144_ = lp_zhc__lean_Zhc_Model_ManyLut_output(v_sb_139_, v___x_142_, v_lut_140_, v_a_141_, v___x_143_);
-v___x_145_ = lean_obj_once(&lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__14___closed__1, &lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__14___closed__1_once, _init_lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__14___closed__1);
-v___x_146_ = lp_zhc__lean_Zhc_Model_ManyLut_output(v_sb_139_, v___x_142_, v_lut_140_, v_a_141_, v___x_145_);
-v___x_147_ = lean_obj_once(&lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__14___closed__2, &lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__14___closed__2_once, _init_lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__14___closed__2);
-v___x_148_ = lp_zhc__lean_Zhc_Model_ManyLut_output(v_sb_139_, v___x_142_, v_lut_140_, v_a_141_, v___x_147_);
-v___x_149_ = lean_obj_once(&lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__14___closed__3, &lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__14___closed__3_once, _init_lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__14___closed__3);
-v___x_150_ = lp_zhc__lean_Zhc_Model_ManyLut_output(v_sb_139_, v___x_142_, v_lut_140_, v_a_141_, v___x_149_);
-v___x_151_ = lean_alloc_ctor(0, 2, 0);
-lean_ctor_set(v___x_151_, 0, v___x_148_);
-lean_ctor_set(v___x_151_, 1, v___x_150_);
-v___x_152_ = lean_alloc_ctor(0, 2, 0);
-lean_ctor_set(v___x_152_, 0, v___x_146_);
-lean_ctor_set(v___x_152_, 1, v___x_151_);
+v___x_143_ = lp_zhc__lean_Zhc_Model_ManyLut_output(v_sb_134_, v___x_137_, v_lut_135_, v_a_136_, v___x_142_);
+v___x_144_ = lp_zhc__lean_Zhc_Model_ManyLut_output(v_sb_134_, v___x_137_, v_lut_135_, v_a_136_, v___x_137_);
+v___x_145_ = lean_unsigned_to_nat(4u);
+v___x_146_ = lp_zhc__lean_Zhc_Model_ManyLut_output(v_sb_134_, v___x_137_, v_lut_135_, v_a_136_, v___x_145_);
+v___x_147_ = lean_unsigned_to_nat(5u);
+v___x_148_ = lp_zhc__lean_Zhc_Model_ManyLut_output(v_sb_134_, v___x_137_, v_lut_135_, v_a_136_, v___x_147_);
+v___x_149_ = lean_unsigned_to_nat(6u);
+v___x_150_ = lp_zhc__lean_Zhc_Model_ManyLut_output(v_sb_134_, v___x_137_, v_lut_135_, v_a_136_, v___x_149_);
+v___x_151_ = lean_unsigned_to_nat(7u);
+v___x_152_ = lp_zhc__lean_Zhc_Model_ManyLut_output(v_sb_134_, v___x_137_, v_lut_135_, v_a_136_, v___x_151_);
 v___x_153_ = lean_alloc_ctor(0, 2, 0);
-lean_ctor_set(v___x_153_, 0, v___x_144_);
+lean_ctor_set(v___x_153_, 0, v___x_150_);
 lean_ctor_set(v___x_153_, 1, v___x_152_);
-return v___x_153_;
+v___x_154_ = lean_alloc_ctor(0, 2, 0);
+lean_ctor_set(v___x_154_, 0, v___x_148_);
+lean_ctor_set(v___x_154_, 1, v___x_153_);
+v___x_155_ = lean_alloc_ctor(0, 2, 0);
+lean_ctor_set(v___x_155_, 0, v___x_146_);
+lean_ctor_set(v___x_155_, 1, v___x_154_);
+v___x_156_ = lean_alloc_ctor(0, 2, 0);
+lean_ctor_set(v___x_156_, 0, v___x_144_);
+lean_ctor_set(v___x_156_, 1, v___x_155_);
+v___x_157_ = lean_alloc_ctor(0, 2, 0);
+lean_ctor_set(v___x_157_, 0, v___x_143_);
+lean_ctor_set(v___x_157_, 1, v___x_156_);
+v___x_158_ = lean_alloc_ctor(0, 2, 0);
+lean_ctor_set(v___x_158_, 0, v___x_141_);
+lean_ctor_set(v___x_158_, 1, v___x_157_);
+v___x_159_ = lean_alloc_ctor(0, 2, 0);
+lean_ctor_set(v___x_159_, 0, v___x_139_);
+lean_ctor_set(v___x_159_, 1, v___x_158_);
+return v___x_159_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__14___boxed(lean_object* v_sb_154_, lean_object* v_lut_155_, lean_object* v_a_156_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___boxed(lean_object* v_sb_160_, lean_object* v_lut_161_, lean_object* v_a_162_){
 _start:
 {
-lean_object* v_res_157_; 
-v_res_157_ = lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__14(v_sb_154_, v_lut_155_, v_a_156_);
-lean_dec(v_a_156_);
-lean_dec_ref(v_sb_154_);
-return v_res_157_;
+lean_object* v_res_163_; 
+v_res_163_ = lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15(v_sb_160_, v_lut_161_, v_a_162_);
+lean_dec(v_a_162_);
+lean_dec_ref(v_sb_160_);
+return v_res_163_;
 }
 }
-static lean_object* _init_lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__0(void){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId(lean_object* v_sb_167_){
 _start:
 {
-lean_object* v___x_158_; lean_object* v___x_159_; lean_object* v___x_160_; 
-v___x_158_ = lean_unsigned_to_nat(8u);
-v___x_159_ = lean_unsigned_to_nat(0u);
-v___x_160_ = lean_nat_mod(v___x_159_, v___x_158_);
-return v___x_160_;
+lean_object* v___f_168_; lean_object* v___f_169_; lean_object* v___f_170_; lean_object* v___f_171_; lean_object* v___f_172_; lean_object* v___f_173_; lean_object* v___f_174_; lean_object* v___f_175_; lean_object* v___f_176_; lean_object* v___f_177_; lean_object* v___f_178_; lean_object* v___f_179_; lean_object* v___f_180_; lean_object* v___f_181_; lean_object* v___f_182_; lean_object* v___f_183_; lean_object* v___x_184_; lean_object* v___x_185_; lean_object* v___x_186_; 
+lean_inc_ref_n(v_sb_167_, 14);
+v___f_168_ = lean_alloc_closure((void*)(lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__0___boxed), 2, 1);
+lean_closure_set(v___f_168_, 0, v_sb_167_);
+v___f_169_ = lean_alloc_closure((void*)(lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__1___boxed), 3, 1);
+lean_closure_set(v___f_169_, 0, v_sb_167_);
+v___f_170_ = lean_alloc_closure((void*)(lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__2___boxed), 3, 1);
+lean_closure_set(v___f_170_, 0, v_sb_167_);
+v___f_171_ = lean_alloc_closure((void*)(lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__3___boxed), 3, 1);
+lean_closure_set(v___f_171_, 0, v_sb_167_);
+v___f_172_ = lean_alloc_closure((void*)(lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__4___boxed), 4, 1);
+lean_closure_set(v___f_172_, 0, v_sb_167_);
+v___f_173_ = lean_alloc_closure((void*)(lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__5___boxed), 3, 1);
+lean_closure_set(v___f_173_, 0, v_sb_167_);
+v___f_174_ = lean_alloc_closure((void*)(lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__6___boxed), 3, 1);
+lean_closure_set(v___f_174_, 0, v_sb_167_);
+v___f_175_ = lean_alloc_closure((void*)(lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__7___boxed), 3, 1);
+lean_closure_set(v___f_175_, 0, v_sb_167_);
+v___f_176_ = lean_alloc_closure((void*)(lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__8___boxed), 3, 1);
+lean_closure_set(v___f_176_, 0, v_sb_167_);
+v___f_177_ = ((lean_object*)(lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___closed__0));
+v___f_178_ = ((lean_object*)(lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___closed__1));
+v___f_179_ = ((lean_object*)(lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___closed__2));
+v___f_180_ = lean_alloc_closure((void*)(lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__13___boxed), 3, 1);
+lean_closure_set(v___f_180_, 0, v_sb_167_);
+v___f_181_ = lean_alloc_closure((void*)(lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__12___boxed), 3, 1);
+lean_closure_set(v___f_181_, 0, v_sb_167_);
+v___f_182_ = lean_alloc_closure((void*)(lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__14___boxed), 3, 1);
+lean_closure_set(v___f_182_, 0, v_sb_167_);
+v___f_183_ = lean_alloc_closure((void*)(lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___boxed), 3, 1);
+lean_closure_set(v___f_183_, 0, v_sb_167_);
+v___x_184_ = lean_alloc_closure((void*)(lp_zhc__lean_Zhc_Model_PlaintextBlock_ofNat___boxed), 2, 1);
+lean_closure_set(v___x_184_, 0, v_sb_167_);
+v___x_185_ = lean_alloc_closure((void*)(lp_zhc__lean_Zhc_Model_CiphertextBlock_ofNat___boxed), 2, 1);
+lean_closure_set(v___x_185_, 0, v_sb_167_);
+v___x_186_ = lean_alloc_ctor(0, 20, 0);
+lean_ctor_set(v___x_186_, 0, v___f_168_);
+lean_ctor_set(v___x_186_, 1, v___x_184_);
+lean_ctor_set(v___x_186_, 2, v___x_185_);
+lean_ctor_set(v___x_186_, 3, v___f_169_);
+lean_ctor_set(v___x_186_, 4, v___f_170_);
+lean_ctor_set(v___x_186_, 5, v___f_171_);
+lean_ctor_set(v___x_186_, 6, v___f_172_);
+lean_ctor_set(v___x_186_, 7, v___f_173_);
+lean_ctor_set(v___x_186_, 8, v___f_174_);
+lean_ctor_set(v___x_186_, 9, v___f_175_);
+lean_ctor_set(v___x_186_, 10, v___f_176_);
+lean_ctor_set(v___x_186_, 11, v___f_177_);
+lean_ctor_set(v___x_186_, 12, v___f_177_);
+lean_ctor_set(v___x_186_, 13, v___f_178_);
+lean_ctor_set(v___x_186_, 14, v___f_179_);
+lean_ctor_set(v___x_186_, 15, v___f_179_);
+lean_ctor_set(v___x_186_, 16, v___f_180_);
+lean_ctor_set(v___x_186_, 17, v___f_181_);
+lean_ctor_set(v___x_186_, 18, v___f_182_);
+lean_ctor_set(v___x_186_, 19, v___f_183_);
+return v___x_186_;
 }
 }
-static lean_object* _init_lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__1(void){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanCtBoolId___redArg(){
 _start:
 {
-lean_object* v___x_161_; lean_object* v___x_162_; lean_object* v___x_163_; 
-v___x_161_ = lean_unsigned_to_nat(8u);
-v___x_162_ = lean_unsigned_to_nat(1u);
-v___x_163_ = lean_nat_mod(v___x_162_, v___x_161_);
-return v___x_163_;
+lean_object* v___x_188_; 
+v___x_188_ = lean_box(0);
+return v___x_188_;
 }
 }
-static lean_object* _init_lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__2(void){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanCtBoolId___redArg___boxed(lean_object* v___dummy_189_){
 _start:
 {
-lean_object* v___x_164_; lean_object* v___x_165_; lean_object* v___x_166_; 
-v___x_164_ = lean_unsigned_to_nat(8u);
-v___x_165_ = lean_unsigned_to_nat(2u);
-v___x_166_ = lean_nat_mod(v___x_165_, v___x_164_);
-return v___x_166_;
+lean_object* v_res_190_; 
+v_res_190_ = lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanCtBoolId___redArg();
+return v_res_190_;
 }
 }
-static lean_object* _init_lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__3(void){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanCtBoolId(lean_object* v_sb_191_){
 _start:
 {
-lean_object* v___x_167_; lean_object* v___x_168_; lean_object* v___x_169_; 
-v___x_167_ = lean_unsigned_to_nat(8u);
-v___x_168_ = lean_unsigned_to_nat(3u);
-v___x_169_ = lean_nat_mod(v___x_168_, v___x_167_);
-return v___x_169_;
+lean_object* v___x_192_; 
+v___x_192_ = lean_box(0);
+return v___x_192_;
 }
 }
-static lean_object* _init_lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__4(void){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanCtBoolId___boxed(lean_object* v_sb_193_){
 _start:
 {
-lean_object* v___x_170_; lean_object* v___x_171_; lean_object* v___x_172_; 
-v___x_170_ = lean_unsigned_to_nat(8u);
-v___x_171_ = lean_unsigned_to_nat(4u);
-v___x_172_ = lean_nat_mod(v___x_171_, v___x_170_);
-return v___x_172_;
+lean_object* v_res_194_; 
+v_res_194_ = lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanCtBoolId(v_sb_193_);
+lean_dec_ref(v_sb_193_);
+return v_res_194_;
 }
 }
-static lean_object* _init_lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__5(void){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanCtIntegerId___redArg(){
 _start:
 {
-lean_object* v___x_173_; lean_object* v___x_174_; lean_object* v___x_175_; 
-v___x_173_ = lean_unsigned_to_nat(8u);
-v___x_174_ = lean_unsigned_to_nat(5u);
-v___x_175_ = lean_nat_mod(v___x_174_, v___x_173_);
-return v___x_175_;
+lean_object* v___x_196_; 
+v___x_196_ = lean_box(0);
+return v___x_196_;
 }
 }
-static lean_object* _init_lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__6(void){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanCtIntegerId___redArg___boxed(lean_object* v___dummy_197_){
 _start:
 {
-lean_object* v___x_176_; lean_object* v___x_177_; lean_object* v___x_178_; 
-v___x_176_ = lean_unsigned_to_nat(8u);
-v___x_177_ = lean_unsigned_to_nat(6u);
-v___x_178_ = lean_nat_mod(v___x_177_, v___x_176_);
-return v___x_178_;
+lean_object* v_res_198_; 
+v_res_198_ = lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanCtIntegerId___redArg();
+return v_res_198_;
 }
 }
-static lean_object* _init_lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__7(void){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanCtIntegerId(lean_object* v_sb_199_, lean_object* v_si_200_){
 _start:
 {
-lean_object* v___x_179_; lean_object* v___x_180_; lean_object* v___x_181_; 
-v___x_179_ = lean_unsigned_to_nat(8u);
-v___x_180_ = lean_unsigned_to_nat(7u);
-v___x_181_ = lean_nat_mod(v___x_180_, v___x_179_);
-return v___x_181_;
+lean_object* v___x_201_; 
+v___x_201_ = lean_box(0);
+return v___x_201_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15(lean_object* v_sb_182_, lean_object* v_lut_183_, lean_object* v_a_184_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanCtIntegerId___boxed(lean_object* v_sb_202_, lean_object* v_si_203_){
 _start:
 {
-lean_object* v___x_185_; lean_object* v___x_186_; lean_object* v___x_187_; lean_object* v___x_188_; lean_object* v___x_189_; lean_object* v___x_190_; lean_object* v___x_191_; lean_object* v___x_192_; lean_object* v___x_193_; lean_object* v___x_194_; lean_object* v___x_195_; lean_object* v___x_196_; lean_object* v___x_197_; lean_object* v___x_198_; lean_object* v___x_199_; lean_object* v___x_200_; lean_object* v___x_201_; lean_object* v___x_202_; lean_object* v___x_203_; lean_object* v___x_204_; lean_object* v___x_205_; lean_object* v___x_206_; lean_object* v___x_207_; lean_object* v___x_208_; 
-v___x_185_ = lean_unsigned_to_nat(3u);
-v___x_186_ = lean_obj_once(&lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__0, &lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__0_once, _init_lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__0);
-lean_inc_ref_n(v_lut_183_, 7);
-v___x_187_ = lp_zhc__lean_Zhc_Model_ManyLut_output(v_sb_182_, v___x_185_, v_lut_183_, v_a_184_, v___x_186_);
-v___x_188_ = lean_obj_once(&lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__1, &lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__1_once, _init_lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__1);
-v___x_189_ = lp_zhc__lean_Zhc_Model_ManyLut_output(v_sb_182_, v___x_185_, v_lut_183_, v_a_184_, v___x_188_);
-v___x_190_ = lean_obj_once(&lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__2, &lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__2_once, _init_lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__2);
-v___x_191_ = lp_zhc__lean_Zhc_Model_ManyLut_output(v_sb_182_, v___x_185_, v_lut_183_, v_a_184_, v___x_190_);
-v___x_192_ = lean_obj_once(&lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__3, &lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__3_once, _init_lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__3);
-v___x_193_ = lp_zhc__lean_Zhc_Model_ManyLut_output(v_sb_182_, v___x_185_, v_lut_183_, v_a_184_, v___x_192_);
-v___x_194_ = lean_obj_once(&lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__4, &lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__4_once, _init_lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__4);
-v___x_195_ = lp_zhc__lean_Zhc_Model_ManyLut_output(v_sb_182_, v___x_185_, v_lut_183_, v_a_184_, v___x_194_);
-v___x_196_ = lean_obj_once(&lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__5, &lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__5_once, _init_lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__5);
-v___x_197_ = lp_zhc__lean_Zhc_Model_ManyLut_output(v_sb_182_, v___x_185_, v_lut_183_, v_a_184_, v___x_196_);
-v___x_198_ = lean_obj_once(&lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__6, &lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__6_once, _init_lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__6);
-v___x_199_ = lp_zhc__lean_Zhc_Model_ManyLut_output(v_sb_182_, v___x_185_, v_lut_183_, v_a_184_, v___x_198_);
-v___x_200_ = lean_obj_once(&lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__7, &lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__7_once, _init_lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___closed__7);
-v___x_201_ = lp_zhc__lean_Zhc_Model_ManyLut_output(v_sb_182_, v___x_185_, v_lut_183_, v_a_184_, v___x_200_);
-v___x_202_ = lean_alloc_ctor(0, 2, 0);
-lean_ctor_set(v___x_202_, 0, v___x_199_);
-lean_ctor_set(v___x_202_, 1, v___x_201_);
-v___x_203_ = lean_alloc_ctor(0, 2, 0);
-lean_ctor_set(v___x_203_, 0, v___x_197_);
-lean_ctor_set(v___x_203_, 1, v___x_202_);
-v___x_204_ = lean_alloc_ctor(0, 2, 0);
-lean_ctor_set(v___x_204_, 0, v___x_195_);
-lean_ctor_set(v___x_204_, 1, v___x_203_);
-v___x_205_ = lean_alloc_ctor(0, 2, 0);
-lean_ctor_set(v___x_205_, 0, v___x_193_);
-lean_ctor_set(v___x_205_, 1, v___x_204_);
-v___x_206_ = lean_alloc_ctor(0, 2, 0);
-lean_ctor_set(v___x_206_, 0, v___x_191_);
-lean_ctor_set(v___x_206_, 1, v___x_205_);
-v___x_207_ = lean_alloc_ctor(0, 2, 0);
-lean_ctor_set(v___x_207_, 0, v___x_189_);
-lean_ctor_set(v___x_207_, 1, v___x_206_);
-v___x_208_ = lean_alloc_ctor(0, 2, 0);
-lean_ctor_set(v___x_208_, 0, v___x_187_);
-lean_ctor_set(v___x_208_, 1, v___x_207_);
-return v___x_208_;
+lean_object* v_res_204_; 
+v_res_204_ = lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanCtIntegerId(v_sb_202_, v_si_203_);
+lean_dec(v_si_203_);
+lean_dec_ref(v_sb_202_);
+return v_res_204_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___boxed(lean_object* v_sb_209_, lean_object* v_lut_210_, lean_object* v_a_211_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanPtIntegerId___redArg(){
 _start:
 {
-lean_object* v_res_212_; 
-v_res_212_ = lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15(v_sb_209_, v_lut_210_, v_a_211_);
-lean_dec(v_a_211_);
-lean_dec_ref(v_sb_209_);
-return v_res_212_;
+lean_object* v___x_206_; 
+v___x_206_ = lean_box(0);
+return v___x_206_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId(lean_object* v_sb_216_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanPtIntegerId___redArg___boxed(lean_object* v___dummy_207_){
 _start:
 {
-lean_object* v___f_217_; lean_object* v___f_218_; lean_object* v___f_219_; lean_object* v___f_220_; lean_object* v___f_221_; lean_object* v___f_222_; lean_object* v___f_223_; lean_object* v___f_224_; lean_object* v___f_225_; lean_object* v___f_226_; lean_object* v___f_227_; lean_object* v___f_228_; lean_object* v___f_229_; lean_object* v___f_230_; lean_object* v___f_231_; lean_object* v___f_232_; lean_object* v___x_233_; lean_object* v___x_234_; lean_object* v___x_235_; 
-lean_inc_ref_n(v_sb_216_, 14);
-v___f_217_ = lean_alloc_closure((void*)(lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__0___boxed), 2, 1);
-lean_closure_set(v___f_217_, 0, v_sb_216_);
-v___f_218_ = lean_alloc_closure((void*)(lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__1___boxed), 3, 1);
-lean_closure_set(v___f_218_, 0, v_sb_216_);
-v___f_219_ = lean_alloc_closure((void*)(lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__2___boxed), 3, 1);
-lean_closure_set(v___f_219_, 0, v_sb_216_);
-v___f_220_ = lean_alloc_closure((void*)(lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__3___boxed), 3, 1);
-lean_closure_set(v___f_220_, 0, v_sb_216_);
-v___f_221_ = lean_alloc_closure((void*)(lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__4___boxed), 4, 1);
-lean_closure_set(v___f_221_, 0, v_sb_216_);
-v___f_222_ = lean_alloc_closure((void*)(lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__5___boxed), 3, 1);
-lean_closure_set(v___f_222_, 0, v_sb_216_);
-v___f_223_ = lean_alloc_closure((void*)(lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__6___boxed), 3, 1);
-lean_closure_set(v___f_223_, 0, v_sb_216_);
-v___f_224_ = lean_alloc_closure((void*)(lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__7___boxed), 3, 1);
-lean_closure_set(v___f_224_, 0, v_sb_216_);
-v___f_225_ = lean_alloc_closure((void*)(lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__8___boxed), 3, 1);
-lean_closure_set(v___f_225_, 0, v_sb_216_);
-v___f_226_ = ((lean_object*)(lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___closed__0));
-v___f_227_ = ((lean_object*)(lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___closed__1));
-v___f_228_ = ((lean_object*)(lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___closed__2));
-v___f_229_ = lean_alloc_closure((void*)(lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__13___boxed), 3, 1);
-lean_closure_set(v___f_229_, 0, v_sb_216_);
-v___f_230_ = lean_alloc_closure((void*)(lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__12___boxed), 3, 1);
-lean_closure_set(v___f_230_, 0, v_sb_216_);
-v___f_231_ = lean_alloc_closure((void*)(lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__14___boxed), 3, 1);
-lean_closure_set(v___f_231_, 0, v_sb_216_);
-v___f_232_ = lean_alloc_closure((void*)(lp_zhc__lean_Zhc_BlockAlgebra_Model_instBlockAlgebraId___lam__15___boxed), 3, 1);
-lean_closure_set(v___f_232_, 0, v_sb_216_);
-v___x_233_ = lean_alloc_closure((void*)(lp_zhc__lean_Zhc_Model_PlaintextBlock_ofNat___boxed), 2, 1);
-lean_closure_set(v___x_233_, 0, v_sb_216_);
-v___x_234_ = lean_alloc_closure((void*)(lp_zhc__lean_Zhc_Model_CiphertextBlock_ofNat___boxed), 2, 1);
-lean_closure_set(v___x_234_, 0, v_sb_216_);
-v___x_235_ = lean_alloc_ctor(0, 20, 0);
-lean_ctor_set(v___x_235_, 0, v___f_217_);
-lean_ctor_set(v___x_235_, 1, v___x_233_);
-lean_ctor_set(v___x_235_, 2, v___x_234_);
-lean_ctor_set(v___x_235_, 3, v___f_218_);
-lean_ctor_set(v___x_235_, 4, v___f_219_);
-lean_ctor_set(v___x_235_, 5, v___f_220_);
-lean_ctor_set(v___x_235_, 6, v___f_221_);
-lean_ctor_set(v___x_235_, 7, v___f_222_);
-lean_ctor_set(v___x_235_, 8, v___f_223_);
-lean_ctor_set(v___x_235_, 9, v___f_224_);
-lean_ctor_set(v___x_235_, 10, v___f_225_);
-lean_ctor_set(v___x_235_, 11, v___f_226_);
-lean_ctor_set(v___x_235_, 12, v___f_226_);
-lean_ctor_set(v___x_235_, 13, v___f_227_);
-lean_ctor_set(v___x_235_, 14, v___f_228_);
-lean_ctor_set(v___x_235_, 15, v___f_228_);
-lean_ctor_set(v___x_235_, 16, v___f_229_);
-lean_ctor_set(v___x_235_, 17, v___f_230_);
-lean_ctor_set(v___x_235_, 18, v___f_231_);
-lean_ctor_set(v___x_235_, 19, v___f_232_);
-return v___x_235_;
+lean_object* v_res_208_; 
+v_res_208_ = lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanPtIntegerId___redArg();
+return v_res_208_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanCtBoolId(lean_object* v_sb_236_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanPtIntegerId(lean_object* v_sb_209_, lean_object* v_si_210_){
 _start:
 {
-lean_object* v___x_237_; 
-v___x_237_ = lean_box(0);
-return v___x_237_;
+lean_object* v___x_211_; 
+v___x_211_ = lean_box(0);
+return v___x_211_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanCtBoolId___boxed(lean_object* v_sb_238_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanPtIntegerId___boxed(lean_object* v_sb_212_, lean_object* v_si_213_){
 _start:
 {
-lean_object* v_res_239_; 
-v_res_239_ = lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanCtBoolId(v_sb_238_);
-lean_dec_ref(v_sb_238_);
-return v_res_239_;
-}
-}
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanCtIntegerId(lean_object* v_sb_240_, lean_object* v_si_241_){
-_start:
-{
-lean_object* v___x_242_; 
-v___x_242_ = lean_box(0);
-return v___x_242_;
-}
-}
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanCtIntegerId___boxed(lean_object* v_sb_243_, lean_object* v_si_244_){
-_start:
-{
-lean_object* v_res_245_; 
-v_res_245_ = lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanCtIntegerId(v_sb_243_, v_si_244_);
-lean_dec(v_si_244_);
-lean_dec_ref(v_sb_243_);
-return v_res_245_;
-}
-}
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanPtIntegerId(lean_object* v_sb_246_, lean_object* v_si_247_){
-_start:
-{
-lean_object* v___x_248_; 
-v___x_248_ = lean_box(0);
-return v___x_248_;
-}
-}
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanPtIntegerId___boxed(lean_object* v_sb_249_, lean_object* v_si_250_){
-_start:
-{
-lean_object* v_res_251_; 
-v_res_251_ = lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanPtIntegerId(v_sb_249_, v_si_250_);
-lean_dec(v_si_250_);
-lean_dec_ref(v_sb_249_);
-return v_res_251_;
+lean_object* v_res_214_; 
+v_res_214_ = lp_zhc__lean_Zhc_BlockAlgebra_Model_instCleanPtIntegerId(v_sb_212_, v_si_213_);
+lean_dec(v_si_213_);
+lean_dec_ref(v_sb_212_);
+return v_res_214_;
 }
 }
 static lean_object* _init_lp_zhc__lean___private_Zhc_BlockAlgebra_Model_Instance_0__Zhc_BlockAlgebra_Model_smoke___closed__1(void){
 _start:
 {
-lean_object* v___x_254_; lean_object* v___x_255_; lean_object* v___x_256_; 
-v___x_254_ = lean_unsigned_to_nat(3u);
-v___x_255_ = ((lean_object*)(lp_zhc__lean___private_Zhc_BlockAlgebra_Model_Instance_0__Zhc_BlockAlgebra_Model_smoke___closed__0));
-v___x_256_ = lp_zhc__lean_Zhc_Model_CiphertextBlock_ofNat(v___x_255_, v___x_254_);
-return v___x_256_;
+lean_object* v___x_217_; lean_object* v___x_218_; lean_object* v___x_219_; 
+v___x_217_ = lean_unsigned_to_nat(3u);
+v___x_218_ = ((lean_object*)(lp_zhc__lean___private_Zhc_BlockAlgebra_Model_Instance_0__Zhc_BlockAlgebra_Model_smoke___closed__0));
+v___x_219_ = lp_zhc__lean_Zhc_Model_CiphertextBlock_ofNat(v___x_218_, v___x_217_);
+return v___x_219_;
 }
 }
 static lean_object* _init_lp_zhc__lean___private_Zhc_BlockAlgebra_Model_Instance_0__Zhc_BlockAlgebra_Model_smoke___closed__2(void){
 _start:
 {
-lean_object* v___x_257_; lean_object* v___x_258_; lean_object* v___x_259_; 
-v___x_257_ = lean_unsigned_to_nat(2u);
-v___x_258_ = ((lean_object*)(lp_zhc__lean___private_Zhc_BlockAlgebra_Model_Instance_0__Zhc_BlockAlgebra_Model_smoke___closed__0));
-v___x_259_ = lp_zhc__lean_Zhc_Model_CiphertextBlock_ofNat(v___x_258_, v___x_257_);
-return v___x_259_;
+lean_object* v___x_220_; lean_object* v___x_221_; lean_object* v___x_222_; 
+v___x_220_ = lean_unsigned_to_nat(2u);
+v___x_221_ = ((lean_object*)(lp_zhc__lean___private_Zhc_BlockAlgebra_Model_Instance_0__Zhc_BlockAlgebra_Model_smoke___closed__0));
+v___x_222_ = lp_zhc__lean_Zhc_Model_CiphertextBlock_ofNat(v___x_221_, v___x_220_);
+return v___x_222_;
 }
 }
 static lean_object* _init_lp_zhc__lean___private_Zhc_BlockAlgebra_Model_Instance_0__Zhc_BlockAlgebra_Model_smoke___closed__3(void){
 _start:
 {
-lean_object* v___x_260_; lean_object* v___x_261_; lean_object* v___x_262_; lean_object* v___x_263_; 
-v___x_260_ = lean_obj_once(&lp_zhc__lean___private_Zhc_BlockAlgebra_Model_Instance_0__Zhc_BlockAlgebra_Model_smoke___closed__2, &lp_zhc__lean___private_Zhc_BlockAlgebra_Model_Instance_0__Zhc_BlockAlgebra_Model_smoke___closed__2_once, _init_lp_zhc__lean___private_Zhc_BlockAlgebra_Model_Instance_0__Zhc_BlockAlgebra_Model_smoke___closed__2);
-v___x_261_ = lean_obj_once(&lp_zhc__lean___private_Zhc_BlockAlgebra_Model_Instance_0__Zhc_BlockAlgebra_Model_smoke___closed__1, &lp_zhc__lean___private_Zhc_BlockAlgebra_Model_Instance_0__Zhc_BlockAlgebra_Model_smoke___closed__1_once, _init_lp_zhc__lean___private_Zhc_BlockAlgebra_Model_Instance_0__Zhc_BlockAlgebra_Model_smoke___closed__1);
-v___x_262_ = ((lean_object*)(lp_zhc__lean___private_Zhc_BlockAlgebra_Model_Instance_0__Zhc_BlockAlgebra_Model_smoke___closed__0));
-v___x_263_ = lp_zhc__lean_Zhc_Model_Operators_add(v___x_262_, v___x_261_, v___x_260_);
-return v___x_263_;
+lean_object* v___x_223_; lean_object* v___x_224_; lean_object* v___x_225_; lean_object* v___x_226_; 
+v___x_223_ = lean_obj_once(&lp_zhc__lean___private_Zhc_BlockAlgebra_Model_Instance_0__Zhc_BlockAlgebra_Model_smoke___closed__2, &lp_zhc__lean___private_Zhc_BlockAlgebra_Model_Instance_0__Zhc_BlockAlgebra_Model_smoke___closed__2_once, _init_lp_zhc__lean___private_Zhc_BlockAlgebra_Model_Instance_0__Zhc_BlockAlgebra_Model_smoke___closed__2);
+v___x_224_ = lean_obj_once(&lp_zhc__lean___private_Zhc_BlockAlgebra_Model_Instance_0__Zhc_BlockAlgebra_Model_smoke___closed__1, &lp_zhc__lean___private_Zhc_BlockAlgebra_Model_Instance_0__Zhc_BlockAlgebra_Model_smoke___closed__1_once, _init_lp_zhc__lean___private_Zhc_BlockAlgebra_Model_Instance_0__Zhc_BlockAlgebra_Model_smoke___closed__1);
+v___x_225_ = ((lean_object*)(lp_zhc__lean___private_Zhc_BlockAlgebra_Model_Instance_0__Zhc_BlockAlgebra_Model_smoke___closed__0));
+v___x_226_ = lp_zhc__lean_Zhc_Model_Operators_add(v___x_225_, v___x_224_, v___x_223_);
+return v___x_226_;
 }
 }
 static lean_object* _init_lp_zhc__lean___private_Zhc_BlockAlgebra_Model_Instance_0__Zhc_BlockAlgebra_Model_smoke(void){
 _start:
 {
-lean_object* v___x_264_; 
-v___x_264_ = lean_obj_once(&lp_zhc__lean___private_Zhc_BlockAlgebra_Model_Instance_0__Zhc_BlockAlgebra_Model_smoke___closed__3, &lp_zhc__lean___private_Zhc_BlockAlgebra_Model_Instance_0__Zhc_BlockAlgebra_Model_smoke___closed__3_once, _init_lp_zhc__lean___private_Zhc_BlockAlgebra_Model_Instance_0__Zhc_BlockAlgebra_Model_smoke___closed__3);
-return v___x_264_;
+lean_object* v___x_227_; 
+v___x_227_ = lean_obj_once(&lp_zhc__lean___private_Zhc_BlockAlgebra_Model_Instance_0__Zhc_BlockAlgebra_Model_smoke___closed__3, &lp_zhc__lean___private_Zhc_BlockAlgebra_Model_Instance_0__Zhc_BlockAlgebra_Model_smoke___closed__3_once, _init_lp_zhc__lean___private_Zhc_BlockAlgebra_Model_Instance_0__Zhc_BlockAlgebra_Model_smoke___closed__3);
+return v___x_227_;
 }
 }
 lean_object* initialize_Init(uint8_t builtin);

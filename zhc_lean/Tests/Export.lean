@@ -457,31 +457,6 @@ zhc_export bad_sig (si : SpecInteger sb22) (x y : CiphertextInteger si) : (r : C
   clean := same1_clean
   projects := same1_projects
 
-/-! ## The export check -/
-
-/--
-error: Zhc.Tests.rogue is exported without Zhc.Tests.rogue.spec: exports must go through zhc_export
----
-error: Zhc.Tests.rogue is exported without Zhc.Tests.rogue.correct: exports must go through zhc_export
----
-error: Zhc.Tests.rogue is exported without Zhc.Tests.rogue.clean: exports must go through zhc_export
----
-error: Zhc.Tests.rogue is exported without Zhc.Tests.rogue.projects: exports must go through zhc_export
--/
-#guard_msgs in
-@[export zhc_lean_export_rogue]
-def rogue (_b : Ffi.Lcr.Builder) (x : Ffi.Lcr.CiphertextInteger) : IO Ffi.Lcr.CiphertextInteger :=
-  pure x
-
-/-- error: Zhc.Tests.sorried.correct uses sorry -/
-#guard_msgs in
-zhc_export sorried (si : SpecInteger sb22) (x : CiphertextInteger si) : (r : CiphertextInteger si) where
-  spec := r.toNat = 0
-  prog := same1
-  correct := same1_zero
-  clean := same1_clean
-  projects := same1_projects
-
 /-! ## Runtime checks against the real builder -/
 
 def report (act : IO Unit) : IO Unit :=
@@ -489,7 +464,6 @@ def report (act : IO Unit) : IO Unit :=
 
 /-- info: ║ Sig: (CiphertextInteger<8, 2, 2>, CiphertextInteger<8, 2, 2>) -> CiphertextInteger<8, 2, 2> -/
 #guard_msgs in
-set_option linter.zhc.noPanic false in
 #eval show IO Unit from do
   let b ← add.circuit ⟨4⟩
   IO.println (((← b.dump).splitOn "\n")[1]!)

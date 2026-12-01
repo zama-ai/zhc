@@ -61,6 +61,8 @@ LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextBool_ofBool(lean_objec
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextBool_ofBool___boxed(lean_object*, lean_object*);
 LEAN_EXPORT uint8_t lp_zhc__lean_Zhc_Model_CiphertextBool_toBool(lean_object*, lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextBool_toBool___boxed(lean_object*, lean_object*);
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextBool_instClean___redArg();
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextBool_instClean___redArg___boxed(lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextBool_instClean(lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextBool_instClean___boxed(lean_object*);
 LEAN_EXPORT uint8_t lp_zhc__lean_Zhc_Model_instDecidableEqCiphertextBool_decEq___redArg(lean_object* v_x_1_, lean_object* v_x_2_){
@@ -281,7 +283,7 @@ v_r_100_ = lean_box(v_res_99_);
 return v_r_100_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextBool_instClean(lean_object* v_sb_101_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextBool_instClean___redArg(){
 _start:
 {
 lean_object* v___x_102_; 
@@ -289,13 +291,29 @@ v___x_102_ = lean_box(0);
 return v___x_102_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextBool_instClean___boxed(lean_object* v_sb_103_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextBool_instClean___redArg___boxed(lean_object* v___dummy_103_){
 _start:
 {
 lean_object* v_res_104_; 
-v_res_104_ = lp_zhc__lean_Zhc_Model_CiphertextBool_instClean(v_sb_103_);
-lean_dec_ref(v_sb_103_);
+v_res_104_ = lp_zhc__lean_Zhc_Model_CiphertextBool_instClean___redArg();
 return v_res_104_;
+}
+}
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextBool_instClean(lean_object* v_sb_105_){
+_start:
+{
+lean_object* v___x_106_; 
+v___x_106_ = lean_box(0);
+return v___x_106_;
+}
+}
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextBool_instClean___boxed(lean_object* v_sb_107_){
+_start:
+{
+lean_object* v_res_108_; 
+v_res_108_ = lp_zhc__lean_Zhc_Model_CiphertextBool_instClean(v_sb_107_);
+lean_dec_ref(v_sb_107_);
+return v_res_108_;
 }
 }
 lean_object* initialize_Init(uint8_t builtin);

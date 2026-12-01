@@ -109,6 +109,8 @@ LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextInteger_toNat___redArg
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextInteger_toNat___redArg___boxed(lean_object*, lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextInteger_toNat(lean_object*, lean_object*, lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextInteger_toNat___boxed(lean_object*, lean_object*, lean_object*);
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextInteger_instClean___redArg();
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextInteger_instClean___redArg___boxed(lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextInteger_instClean(lean_object*, lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextInteger_instClean___boxed(lean_object*, lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextInteger_getBlock___redArg(lean_object*, lean_object*);
@@ -649,87 +651,103 @@ lean_dec_ref(v_sb_235_);
 return v_res_238_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextInteger_instClean(lean_object* v_sb_239_, lean_object* v_si_240_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextInteger_instClean___redArg(){
 _start:
 {
-lean_object* v___x_241_; 
-v___x_241_ = lean_box(0);
-return v___x_241_;
+lean_object* v___x_240_; 
+v___x_240_ = lean_box(0);
+return v___x_240_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextInteger_instClean___boxed(lean_object* v_sb_242_, lean_object* v_si_243_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextInteger_instClean___redArg___boxed(lean_object* v___dummy_241_){
 _start:
 {
-lean_object* v_res_244_; 
-v_res_244_ = lp_zhc__lean_Zhc_Model_CiphertextInteger_instClean(v_sb_242_, v_si_243_);
-lean_dec(v_si_243_);
-lean_dec_ref(v_sb_242_);
-return v_res_244_;
+lean_object* v_res_242_; 
+v_res_242_ = lp_zhc__lean_Zhc_Model_CiphertextInteger_instClean___redArg();
+return v_res_242_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextInteger_getBlock___redArg(lean_object* v_self_245_, lean_object* v_ith_246_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextInteger_instClean(lean_object* v_sb_243_, lean_object* v_si_244_){
 _start:
 {
-lean_object* v___x_247_; 
-v___x_247_ = l_List_get___redArg(v_self_245_, v_ith_246_);
-return v___x_247_;
+lean_object* v___x_245_; 
+v___x_245_ = lean_box(0);
+return v___x_245_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextInteger_getBlock___redArg___boxed(lean_object* v_self_248_, lean_object* v_ith_249_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextInteger_instClean___boxed(lean_object* v_sb_246_, lean_object* v_si_247_){
 _start:
 {
-lean_object* v_res_250_; 
-v_res_250_ = lp_zhc__lean_Zhc_Model_CiphertextInteger_getBlock___redArg(v_self_248_, v_ith_249_);
-lean_dec(v_self_248_);
-return v_res_250_;
+lean_object* v_res_248_; 
+v_res_248_ = lp_zhc__lean_Zhc_Model_CiphertextInteger_instClean(v_sb_246_, v_si_247_);
+lean_dec(v_si_247_);
+lean_dec_ref(v_sb_246_);
+return v_res_248_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextInteger_getBlock(lean_object* v_sb_251_, lean_object* v_si_252_, lean_object* v_self_253_, lean_object* v_ith_254_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextInteger_getBlock___redArg(lean_object* v_self_249_, lean_object* v_ith_250_){
 _start:
 {
-lean_object* v___x_255_; 
-v___x_255_ = l_List_get___redArg(v_self_253_, v_ith_254_);
-return v___x_255_;
+lean_object* v___x_251_; 
+v___x_251_ = l_List_get___redArg(v_self_249_, v_ith_250_);
+return v___x_251_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextInteger_getBlock___boxed(lean_object* v_sb_256_, lean_object* v_si_257_, lean_object* v_self_258_, lean_object* v_ith_259_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextInteger_getBlock___redArg___boxed(lean_object* v_self_252_, lean_object* v_ith_253_){
 _start:
 {
-lean_object* v_res_260_; 
-v_res_260_ = lp_zhc__lean_Zhc_Model_CiphertextInteger_getBlock(v_sb_256_, v_si_257_, v_self_258_, v_ith_259_);
-lean_dec(v_self_258_);
-lean_dec(v_si_257_);
-lean_dec_ref(v_sb_256_);
-return v_res_260_;
+lean_object* v_res_254_; 
+v_res_254_ = lp_zhc__lean_Zhc_Model_CiphertextInteger_getBlock___redArg(v_self_252_, v_ith_253_);
+lean_dec(v_self_252_);
+return v_res_254_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextInteger_setBlock___redArg(lean_object* v_self_263_, lean_object* v_ith_264_, lean_object* v_block_265_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextInteger_getBlock(lean_object* v_sb_255_, lean_object* v_si_256_, lean_object* v_self_257_, lean_object* v_ith_258_){
 _start:
 {
-lean_object* v___x_266_; lean_object* v___x_267_; 
-v___x_266_ = ((lean_object*)(lp_zhc__lean_Zhc_Model_CiphertextInteger_setBlock___redArg___closed__0));
-lean_inc(v_self_263_);
-v___x_267_ = l___private_Init_Data_List_Impl_0__List_setTR_go___redArg(v_self_263_, v_block_265_, v_self_263_, v_ith_264_, v___x_266_);
-lean_dec(v_self_263_);
-return v___x_267_;
+lean_object* v___x_259_; 
+v___x_259_ = l_List_get___redArg(v_self_257_, v_ith_258_);
+return v___x_259_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextInteger_setBlock(lean_object* v_sb_268_, lean_object* v_si_269_, lean_object* v_self_270_, lean_object* v_ith_271_, lean_object* v_block_272_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextInteger_getBlock___boxed(lean_object* v_sb_260_, lean_object* v_si_261_, lean_object* v_self_262_, lean_object* v_ith_263_){
 _start:
 {
-lean_object* v___x_273_; 
-v___x_273_ = lp_zhc__lean_Zhc_Model_CiphertextInteger_setBlock___redArg(v_self_270_, v_ith_271_, v_block_272_);
-return v___x_273_;
+lean_object* v_res_264_; 
+v_res_264_ = lp_zhc__lean_Zhc_Model_CiphertextInteger_getBlock(v_sb_260_, v_si_261_, v_self_262_, v_ith_263_);
+lean_dec(v_self_262_);
+lean_dec(v_si_261_);
+lean_dec_ref(v_sb_260_);
+return v_res_264_;
 }
 }
-LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextInteger_setBlock___boxed(lean_object* v_sb_274_, lean_object* v_si_275_, lean_object* v_self_276_, lean_object* v_ith_277_, lean_object* v_block_278_){
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextInteger_setBlock___redArg(lean_object* v_self_267_, lean_object* v_ith_268_, lean_object* v_block_269_){
 _start:
 {
-lean_object* v_res_279_; 
-v_res_279_ = lp_zhc__lean_Zhc_Model_CiphertextInteger_setBlock(v_sb_274_, v_si_275_, v_self_276_, v_ith_277_, v_block_278_);
-lean_dec(v_si_275_);
-lean_dec_ref(v_sb_274_);
-return v_res_279_;
+lean_object* v___x_270_; lean_object* v___x_271_; 
+v___x_270_ = ((lean_object*)(lp_zhc__lean_Zhc_Model_CiphertextInteger_setBlock___redArg___closed__0));
+lean_inc(v_self_267_);
+v___x_271_ = l___private_Init_Data_List_Impl_0__List_setTR_go___redArg(v_self_267_, v_block_269_, v_self_267_, v_ith_268_, v___x_270_);
+lean_dec(v_self_267_);
+return v___x_271_;
+}
+}
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextInteger_setBlock(lean_object* v_sb_272_, lean_object* v_si_273_, lean_object* v_self_274_, lean_object* v_ith_275_, lean_object* v_block_276_){
+_start:
+{
+lean_object* v___x_277_; 
+v___x_277_ = lp_zhc__lean_Zhc_Model_CiphertextInteger_setBlock___redArg(v_self_274_, v_ith_275_, v_block_276_);
+return v___x_277_;
+}
+}
+LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_CiphertextInteger_setBlock___boxed(lean_object* v_sb_278_, lean_object* v_si_279_, lean_object* v_self_280_, lean_object* v_ith_281_, lean_object* v_block_282_){
+_start:
+{
+lean_object* v_res_283_; 
+v_res_283_ = lp_zhc__lean_Zhc_Model_CiphertextInteger_setBlock(v_sb_278_, v_si_279_, v_self_280_, v_ith_281_, v_block_282_);
+lean_dec(v_si_279_);
+lean_dec_ref(v_sb_278_);
+return v_res_283_;
 }
 }
 lean_object* initialize_Init(uint8_t builtin);

@@ -22,8 +22,8 @@ uint8_t lean_nat_dec_eq(lean_object*, lean_object*);
 lean_object* lean_nat_to_int(lean_object*);
 lean_object* l_Nat_reprFast(lean_object*);
 lean_object* lean_string_length(lean_object*);
-lean_object* lean_nat_sub(lean_object*, lean_object*);
 uint8_t lean_nat_dec_lt(lean_object*, lean_object*);
+lean_object* lean_nat_sub(lean_object*, lean_object*);
 lean_object* lean_nat_div(lean_object*, lean_object*);
 LEAN_EXPORT uint8_t lp_zhc__lean_Zhc_Model_instDecidableEqPlaintextBlock_decEq___redArg(lean_object*, lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_instDecidableEqPlaintextBlock_decEq___redArg___boxed(lean_object*, lean_object*);
@@ -77,10 +77,6 @@ LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_PlaintextBlock_listToNat(lean_ob
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_PlaintextBlock_listToNat___boxed(lean_object*, lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_PlaintextBlock_digits(lean_object*, lean_object*, lean_object*);
 LEAN_EXPORT lean_object* lp_zhc__lean_Zhc_Model_PlaintextBlock_digits___boxed(lean_object*, lean_object*, lean_object*);
-LEAN_EXPORT lean_object* lp_zhc__lean___private_Zhc_Model_PlaintextBlock_0__Zhc_Model_PlaintextBlock_digits_match__1_splitter___redArg(lean_object*, lean_object*, lean_object*);
-LEAN_EXPORT lean_object* lp_zhc__lean___private_Zhc_Model_PlaintextBlock_0__Zhc_Model_PlaintextBlock_digits_match__1_splitter___redArg___boxed(lean_object*, lean_object*, lean_object*);
-LEAN_EXPORT lean_object* lp_zhc__lean___private_Zhc_Model_PlaintextBlock_0__Zhc_Model_PlaintextBlock_digits_match__1_splitter(lean_object*, lean_object*, lean_object*, lean_object*);
-LEAN_EXPORT lean_object* lp_zhc__lean___private_Zhc_Model_PlaintextBlock_0__Zhc_Model_PlaintextBlock_digits_match__1_splitter___boxed(lean_object*, lean_object*, lean_object*, lean_object*);
 LEAN_EXPORT uint8_t lp_zhc__lean_Zhc_Model_instDecidableEqPlaintextBlock_decEq___redArg(lean_object* v_x_1_, lean_object* v_x_2_){
 _start:
 {
@@ -447,74 +443,6 @@ lean_dec(v_v_154_);
 lean_dec(v_n_153_);
 lean_dec_ref(v_sb_152_);
 return v_res_155_;
-}
-}
-LEAN_EXPORT lean_object* lp_zhc__lean___private_Zhc_Model_PlaintextBlock_0__Zhc_Model_PlaintextBlock_digits_match__1_splitter___redArg(lean_object* v_n_156_, lean_object* v_h__1_157_, lean_object* v_h__2_158_){
-_start:
-{
-lean_object* v_zero_159_; uint8_t v_isZero_160_; 
-v_zero_159_ = lean_unsigned_to_nat(0u);
-v_isZero_160_ = lean_nat_dec_eq(v_n_156_, v_zero_159_);
-if (v_isZero_160_ == 1)
-{
-lean_object* v___x_161_; lean_object* v___x_162_; 
-lean_dec(v_h__2_158_);
-v___x_161_ = lean_box(0);
-v___x_162_ = lean_apply_1(v_h__1_157_, v___x_161_);
-return v___x_162_;
-}
-else
-{
-lean_object* v_one_163_; lean_object* v_n_164_; lean_object* v___x_165_; 
-lean_dec(v_h__1_157_);
-v_one_163_ = lean_unsigned_to_nat(1u);
-v_n_164_ = lean_nat_sub(v_n_156_, v_one_163_);
-v___x_165_ = lean_apply_1(v_h__2_158_, v_n_164_);
-return v___x_165_;
-}
-}
-}
-LEAN_EXPORT lean_object* lp_zhc__lean___private_Zhc_Model_PlaintextBlock_0__Zhc_Model_PlaintextBlock_digits_match__1_splitter___redArg___boxed(lean_object* v_n_166_, lean_object* v_h__1_167_, lean_object* v_h__2_168_){
-_start:
-{
-lean_object* v_res_169_; 
-v_res_169_ = lp_zhc__lean___private_Zhc_Model_PlaintextBlock_0__Zhc_Model_PlaintextBlock_digits_match__1_splitter___redArg(v_n_166_, v_h__1_167_, v_h__2_168_);
-lean_dec(v_n_166_);
-return v_res_169_;
-}
-}
-LEAN_EXPORT lean_object* lp_zhc__lean___private_Zhc_Model_PlaintextBlock_0__Zhc_Model_PlaintextBlock_digits_match__1_splitter(lean_object* v_motive_170_, lean_object* v_n_171_, lean_object* v_h__1_172_, lean_object* v_h__2_173_){
-_start:
-{
-lean_object* v_zero_174_; uint8_t v_isZero_175_; 
-v_zero_174_ = lean_unsigned_to_nat(0u);
-v_isZero_175_ = lean_nat_dec_eq(v_n_171_, v_zero_174_);
-if (v_isZero_175_ == 1)
-{
-lean_object* v___x_176_; lean_object* v___x_177_; 
-lean_dec(v_h__2_173_);
-v___x_176_ = lean_box(0);
-v___x_177_ = lean_apply_1(v_h__1_172_, v___x_176_);
-return v___x_177_;
-}
-else
-{
-lean_object* v_one_178_; lean_object* v_n_179_; lean_object* v___x_180_; 
-lean_dec(v_h__1_172_);
-v_one_178_ = lean_unsigned_to_nat(1u);
-v_n_179_ = lean_nat_sub(v_n_171_, v_one_178_);
-v___x_180_ = lean_apply_1(v_h__2_173_, v_n_179_);
-return v___x_180_;
-}
-}
-}
-LEAN_EXPORT lean_object* lp_zhc__lean___private_Zhc_Model_PlaintextBlock_0__Zhc_Model_PlaintextBlock_digits_match__1_splitter___boxed(lean_object* v_motive_181_, lean_object* v_n_182_, lean_object* v_h__1_183_, lean_object* v_h__2_184_){
-_start:
-{
-lean_object* v_res_185_; 
-v_res_185_ = lp_zhc__lean___private_Zhc_Model_PlaintextBlock_0__Zhc_Model_PlaintextBlock_digits_match__1_splitter(v_motive_181_, v_n_182_, v_h__1_183_, v_h__2_184_);
-lean_dec(v_n_182_);
-return v_res_185_;
 }
 }
 lean_object* initialize_Init(uint8_t builtin);

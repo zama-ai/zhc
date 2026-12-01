@@ -25,17 +25,91 @@ partial def products (e : Expr) (acc : Array Expr) : Array Expr :=
   | some (a, b) => products b (acc.push a)
   | none => acc.push e
 
+def exportPrefix : String := "zhc_lean_export_"
+
+def panicking : List Name :=
+  [``panicCore, ``panic, ``panicWithPos, ``panicWithPosWithDecl]
+
+def isPanicking : Name → Bool
+  | n@(.str _ s) => panicking.contains n || s.endsWith "!"
+  | n => panicking.contains n
+
+def toolchainRoots : List Name := [`Init, `Std, `Lean, `Lake]
+
+def moduleOf (env : Environment) (n : Name) : Name :=
+  match env.getModuleIdxFor? n with
+  | some idx => env.header.moduleNames[idx.toNat]?.getD .anonymous
+  | none => env.mainModule
+
+def inProject (env : Environment) (n : Name) : Bool :=
+  !toolchainRoots.contains (moduleOf env n).getRoot
+
+def auditCompanions (env : Environment) (exported : Name) : Except (Array String) Name := do
+  let .str base "export" := exported
+    | throw #[s!"{exported} is exported, but not through zhc_export"]
+  let .str _ func := base
+    | throw #[s!"{exported} is exported, but not through zhc_export"]
+  let mut errors := #[]
+  if getExportNameFor? env exported != some (Name.mkSimple (exportPrefix ++ func)) then
+    errors := errors.push s!"{exported} is not exported as {exportPrefix ++ func}"
+  for suffix in [`spec, `run] do
+    match env.find? (base ++ suffix) with
+    | some (.defnInfo _) => pure ()
+    | some _ => errors := errors.push s!"{base ++ suffix} is not a definition"
+    | none => errors := errors.push s!"{exported} is exported without {base ++ suffix}"
+  for suffix in [`correct, `clean, `projects] do
+    match env.find? (base ++ suffix) with
+    | some (.thmInfo _) => pure ()
+    | some _ => errors := errors.push s!"{base ++ suffix} is not a theorem"
+    | none => errors := errors.push s!"{exported} is exported without {base ++ suffix}"
+  if errors.isEmpty then pure base else throw errors
+
+def auditCode (env : Environment) (root : Name) : Array String := Id.run do
+  let mut errors := #[]
+  let mut seen : NameSet := {}
+  let mut todo := #[root]
+  repeat
+    let some n := todo.back? | break
+    todo := todo.pop
+    if seen.contains n then continue
+    seen := seen.insert n
+    let some info := env.find? n | continue
+    if info matches .thmInfo _ then continue
+    unless inProject env n do continue
+    unless (`Zhc.Ffi.Lcr).isPrefixOf (moduleOf env n) do
+      if let some impl := Compiler.getImplementedBy? env n then
+        errors := errors.push s!"{n} is implemented by {impl}: the compiled code is not the proven code"
+      if isExtern env n then
+        errors := errors.push s!"{n} is extern: the compiled code is not the proven code"
+    let some value := info.value? (allowOpaque := true) | continue
+    for used in value.getUsedConstants do
+      if isPanicking used then
+        errors := errors.push s!"{n} uses {used}, which can panic at run time"
+      todo := todo.push used
+  return errors
+
+def audit (env : Environment) : Except (Array String) (Array Name) := do
+  let exported := env.constants.fold (init := #[]) fun acc n _ =>
+    if inProject env n && (getExportNameFor? env n).isSome then acc.push n else acc
+  let mut errors := #[]
+  let mut bases := #[]
+  for n in exported.qsort (·.toString < ·.toString) do
+    match auditCompanions env n with
+    | .ok base => bases := bases.push base
+    | .error es => errors := errors ++ es
+    for e in auditCode env n do
+      unless errors.contains e do errors := errors.push e
+  if errors.isEmpty then pure bases else throw errors
+
 def main (args : List String) : IO UInt32 := do
   let [moduleName, outPath] := args
     | throw (IO.userError "usage: lake env lean --run Zhc/Ffi/Rcl/GenerateRustBinding.lean <module> <output.rs>")
   initSearchPath (← findSysroot)
   let env ← importModules #[{ module := moduleName.toName }] {}
-  let exports := env.constants.fold (init := #[]) fun acc e _ =>
-    match e with
-    | .str n "export" =>
-      if (getExportNameFor? env e).isSome && env.contains (n ++ `spec) then acc.push n else acc
-    | _ => acc
-  let exports := exports.qsort (·.toString < ·.toString)
+  let exports ← match audit env with
+    | .ok exports => pure exports
+    | .error errors =>
+      throw (IO.userError ("the exports audit failed:\n" ++ "\n".intercalate (errors.toList.map ("  " ++ ·))))
   let mut funcs := ""
   let mut entries := ""
   for n in exports do

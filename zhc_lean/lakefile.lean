@@ -5,16 +5,16 @@ def workspaceDir (pkg : Package) : FilePath := pkg.dir / ".."
 
 package zhc_lean
 
-lean_lib Lints
-
 @[default_target]
 lean_lib Zhc where
-  plugins := #[`@/Lints:shared]
+  leanOptions := #[⟨`warningAsError, true⟩]
+
+lean_lib ZhcTools where
+  roots := #[`Zhc.Ffi.Rcl.GenerateRustBinding]
 
 @[test_driver]
 lean_lib Tests where
   precompileModules := true
-  plugins := #[`@/Lints:shared]
 
 target zhc_iops_lcr_lib pkg : FilePath := Job.async do
   let targetDir := pkg.buildDir / "cargo"

@@ -32,3 +32,4 @@ runtime/uv/dns.cpp
 runtime/uv/system.cpp
 runtime/uv/signal.cpp
 runtime/openssl.cpp
+runtime/cadical.cpp

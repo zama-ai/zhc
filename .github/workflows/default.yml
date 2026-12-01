@@ -70,4 +70,4 @@ jobs:
     - name: Install libuv
       run: brew install libuv
     - name: Check the vendored Lean code
-      run: make lean-check-ffi
+      run: make lean-check
