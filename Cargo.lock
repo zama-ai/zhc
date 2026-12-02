@@ -1564,6 +1564,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "zhc_gpu"
+version = "0.12.4"
+dependencies = [
+ "rand",
+ "zhc",
+]
+
+[[package]]
 name = "zhc_ir"
 version = "0.12.4"
 dependencies = [
