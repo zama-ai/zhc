@@ -74,6 +74,9 @@ fn finish(res: *mut LeanObject) -> *mut LeanObject {
 }
 
 unsafe fn tuple_fields(value: *mut LeanObject, n: usize) -> Vec<*mut LeanObject> {
+    // Tuple types are represented as recursive two-pairs
+    // (A type-level linked list if you will, not nil terminated).
+    // (A x B x C) = (A x (B x C)).
     let mut fields = Vec::with_capacity(n);
     let mut rest = value;
     for _ in 1..n {
