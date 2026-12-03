@@ -1,111 +1,103 @@
 # TFHE Block Algebra: The input language of ZHC
 
-Programs enter ZHC as circuits over _blocks_: small encrypted integers, combined with a handful of operations. This page defines these blocks and operations, which together form the `IopLang` dialect. It starts with the little of TFHE that is needed to give them a meaning.
+Programs enter ZHC as circuits over _blocks_: small encrypted integers, combined with a handful of operations. This page defines these blocks and operations, and their formalization in the `IopLang` dialect. 
 
-## TFHE in a nutshell
+## Three-semantics at once.
 
-TFHE is a fully homomorphic encryption scheme, which allows the execution of arbitrarily long programs on encrypted data. Explaining TFHE is beyond the scope of this document, and one can refer to the [TFHE-rs Handbook](https://github.com/zama-ai/tfhe-rs-handbook/blob/main/tfhe-rs-handbook.pdf) for a detailed description of the cryptosystem. This section only fixes the vocabulary, using the notations of the handbook so that one can easily move from one document to the other.
+TFHE is a fully homomorphic encryption scheme: it allows the execution of arbitrarily long programs on encrypted data. Explaining it is beyond the scope of this document, and one can refer to the [TFHE-rs Handbook](https://github.com/zama-ai/tfhe-rs-handbook/blob/main/tfhe-rs-handbook.pdf) for a detailed description of the cryptosystem. 
 
-What matters most can be said in one line: under the encryption and decryption operators, the TFHE operators have an integer plaintext semantics. A ciphertext $`\mathsf{ct} \in \mathsf{LWE}_{\mathbf{s}}(\widetilde{m})`$ encrypts a small integer $`m`$, and every operator on ciphertexts corresponds to an operation on these integers. The correspondence holds as long as the _noise_ $`e`$ that hides the message stays small enough to be removed at decryption.
+What will matters the most to us is the fact that:
+> _Under encryption and decryption, the TFHE operators have an integer plaintext semantics:_ A ciphertext $\mathsf{ct} \in \mathsf{LWE}_{\mathbf{s}}(\widetilde{m})$ encrypts a small integer $m$, and every operator on ciphertexts corresponds to an operation on these integers. The correspondence holds as long as the _noise_ $e$ that hides the message stays small enough to be removed at decryption.
 
-As a consequence, a ZHC program has three readings, packed in the same circuit:
+As a consequence, a TFHE program has three readings, packed in the same circuit:
 
-+ The **TFHE semantics**: the operators executed on the ciphertexts. This is what the target hardware runs.
-+ The **plaintext semantics**: what happens to the underlying integers. This is the reading a circuit designer thinks in, the one the emulator computes, and the one the [Lean frontend](VERIFICATION.md) proves things about.
-+ The **noise semantics**: completely separate from the two others, the noise of every ciphertext is carried along the circuit and processed by each operator. It must stay within the bounds set by the cryptographic parameters.
++ The **ciphertext semantics**: the operators executed on the ciphertexts. This is what the target hardware runs.
++ The **plaintext semantics**: the operations performed on the underlying integers. This is the reading of a circuit designer; the functional aspect of the circuit.
++ The **noise semantics**: the evolution of the noise in ciphertexts. It must stay within the bounds set by the cryptographic parameters.
 
-The rest of this page gives the three readings of every operation of the block algebra.
+The rest of this page gives the three readings of every operation of this _block algebra_.
 
-### Plaintexts
+## Blocks and their operations
 
-Let $`p`$ be the _message modulus_, and $`\pi`$ the number of _bits of padding_. A ciphertext encrypts an integer $`m \in \mathbb{Z}_{2^\pi \cdot p}`$, encoded in the most significant bits of the ciphertext modulus $`q`$, the least significant ones being left to the noise. The handbook further splits $`p`$ into a _message_ part of modulus $`\mathsf{msg}`$ and a _carry_ part of modulus $`\mathsf{carry}`$, with $`\mathsf{carry} \cdot \mathsf{msg} = p`$. TFHE-rs uses $`\mathsf{msg} = \mathsf{carry} = 2^2`$ and $`\pi = 1`$ by default.
+A ciphertext _block_ is three things at once:
++ Under the ciphertext semantics, it is an LWE ciphertext; a vector of $n+1$ integers modulo $q$. Current parameters have $n~1000, q=2^64$, so a ciphertext is 1000 64-bits integers.
++ Under the plaintext semantics, it is a small integer $m$ of $w$ bits. All arithmetic on it is modulo $2^w$. Currently we use $w=5$.
++ Under the noise semantics, it is a random error of standard-deviation $\sigma$, growing with most operation; the message is recoverable at decryption as long as $\sigma$ stays below a threshold $\sigma_max$. 
 
-ZHC follows the same layout, with $`\pi = 1`$, but reads a block as one integer over all its bits, padding bit included:
+Plaintext block inputs are also needed for completeness, but their case is simpler. They are small $w$ bits integers without noise, and as such only have a plaintext semantics.
 
-```text
-MSB                                       LSB
-┌─────────┬───────────────┬───────────────┐
-│ padding │     carry     │      msg      │
-└─────────┴───────────────┴───────────────┘
-    1        log2(carry)      log2(msg)
-```
+The operations of the algebra are of two kinds.
 
-The _value_ of a block is thus an integer $`m \in \mathbb{Z}_{2p}`$. A block is _clean_ when $`m < \mathsf{msg}`$. The sizes of the carry and message parts are the [`SpecBlock`](https://docs.rs/zhc_crypto/latest/zhc_crypto/integer_semantics/struct.SpecBlock.html) of a circuit, `SpecBlock(2, 2)` for the default parameters.
+The _linear_ ones are implemented as sweeps over the ciphertext elements. They are fast to execute but increase the noise. Examples of operations performed this way include: the addition of two blocks, the addition of a public value to a block, or the multiplication of a block by a public value. We call them linear because they leverage the linearity of the encryption and decryption operator to implement the plaintext semantics. For instance, an element-wise addition $(mod q)$ of two ciphertexts is the addition of their underlying plaintext $(mod n)$. On the downside, they all increase the noise in their output. The result of the addition of two ciphertexts of noise $\sigma_1, \sigma_2$ will have noise $\sigma_1+\sigma_2$. A chain of linear operations is therefore short-lived: after a few of them the noise budget is spent, and the block has to be refreshed.
 
-### Operators
+The _programmable bootstrap_ allows to refresh the noise of a ciphertext input to a fixed value, while evaluating a function. It is very expensive to execute ($\sim 300\times$ the latency of linear ops) and requires loading a large _bootstrap key_ from memory (roughly 60MB). Noise-wise, it resets the block to $\sigma_{\mathsf{PBS}}$. On the plaintext, it evaluates a function $\mathsf{f}$ on the message. The function can be arbitrarily chosen in the class of _negacyclic_ functions; that is those for which:
 
-Two families of operators exist on ciphertexts.
+$$
+\mathsf{f}(x + 2^{n-1}) = -\mathsf{f}(x) \pmod{2^n}
+$$
 
-The _linear operators_ $`\mathsf{Add}`$ and $`\mathsf{ScalarMult}`$ add two ciphertexts, or multiply a ciphertext by a public integer. Under the plaintext semantics they are the addition and the multiplication in $`\mathbb{Z}_{2p}`$. Under the noise semantics they add up, or scale, the noise of their operands. They are cheap.
+Such a function is determined by its values on $[0, 2^{n-1})$, which can be chosen arbitrarily, and this is how a lookup table is built: any function on the lower half of the plaintexts, and its negation on the upper half. The usual way to use a lookup is therefore to keep the value of a block below $2^{n-1}$, so that the lookup behaves like an arbitrary function. Some algorithms rely on the negated half as well. The bootstrap also comes in a _many-lookup_ variant, which evaluates several functions on the same block in a single operation, at the price of a smaller input range. A bootstrap succeeds except with a probability $p_{\mathsf{fail}}$ fixed by the cryptographic parameters, provided the noise of its input is within budget.
 
-The _programmable bootstrap_ $`\mathsf{PBS}(\mathsf{LUT}_{\mathsf{f}}, \mathsf{ct})`$ evaluates a function on the plaintext, and resets the noise to a fixed level. It is orders of magnitude more expensive than a linear operator, and it is not a lookup of an arbitrary function: it can only evaluate _negacyclic_ functions, that is functions $`\mathsf{f} : \mathbb{Z}_{2p} \to \mathbb{Z}_{2p}`$ such that
+## Large Integers
 
-```math
-\mathsf{f}(x + p) = -\mathsf{f}(x)
-```
+As of today, ZHC is mainly used to implement integer arithmetic: the programs of the [TFHE-rs](https://github.com/zama-ai/tfhe-rs) integer library, on integers of arbitrary length. An integer wider than a block is stored in several of them, as a _radix decomposition_. A homomorphic integer $\overrightarrow{\mathsf{ct}} = (\mathsf{ct}_0, \cdots, \mathsf{ct}_{\mathcal{B}-1})$ is a list of $\mathcal{B}$ blocks, least significant first, holding $r$ bits each with $r = 2$ by default, and it encrypts $\sum_i m_i \cdot 2^{r \cdot i}$.
 
-Any function given on $`[0, p)`$ extends uniquely to a negacyclic function on $`\mathbb{Z}_{2p}`$, and this is how lookup tables are built in ZHC. The handbook's bit of padding is the usual way to use this: keep the value below $`p`$, and the lookup behaves as an arbitrary function. Nothing forces one to, and a few algorithms rely on the negated half of the table instead.
+This decomposition is a contract enforced at the circuit boundary, not a property of the blocks. Inputs are received with every $m_i < 2^r$, and outputs must be returned the same way, so that programs compiled by ZHC compose with each other and with TFHE-rs. Inside a circuit, a block is free to use its whole $w$-bit range.
 
-The $`\mathsf{PBSmanyLUT}`$ variant evaluates several functions in a single bootstrap, in exchange for a smaller input range. Each bootstrap succeeds except with a probability $`p_{\mathsf{fail}}`$ fixed by the cryptographic parameters, provided the noise of its input is within bounds.
+## IopLang
 
-### Large integers
-
-An integer that does not fit in a block is split in a _radix decomposition_. A homomorphic integer $`\overrightarrow{\mathsf{ct}} = (\mathsf{ct}_0, \cdots, \mathsf{ct}_{\mathcal{B}-1})`$ is a list of $`\mathcal{B}`$ blocks, from the least to the most significant, and its value is $`\sum_i m_i \cdot \mathsf{msg}^i`$ when every block is clean. Carries are not propagated automatically: this is part of the program.
-
-## The block algebra
-
-### Values
+The `IopLang` dialect is a programming language for these circuits. A program is a sequence of operations in static single assignment form, over five types of values:
 
 | Type | Notation | Description |
 |---|---|---|
-| `CiphertextBlock` | $`\mathsf{ct}`$ | A block of value $`m \in \mathbb{Z}_{2p}`$ and noise $`\sigma`$. |
-| `PlaintextBlock` | $`k`$ | A public block value, $`k \in \mathbb{Z}_{2p}`$. |
-| `CiphertextInteger` | $`\overrightarrow{\mathsf{ct}}`$ | A homomorphic integer of $`\mathcal{B}`$ blocks. |
-| `PlaintextInteger` | $`\overrightarrow{k}`$ | A public integer, decomposed like a homomorphic one. |
-| `CiphertextBool` | $`\mathsf{ct}`$ | A single clean block, of value 0 or 1. |
+| `CiphertextBlock` | $\mathsf{ct}$ | A block of value $m \in \mathbb{Z}_{2^n}$ and noise $\sigma$. |
+| `PlaintextBlock` | $k$ | A public block value, $k \in \mathbb{Z}_{2^n}$. |
+| `CiphertextInteger` | $\overrightarrow{\mathsf{ct}}$ | A homomorphic integer of $\mathcal{B}$ blocks. |
+| `PlaintextInteger` | $\overrightarrow{k}$ | A public integer, decomposed like a homomorphic one. |
+| `CiphertextBool` | $\mathsf{ct}$ | A single block, of value 0 or 1. |
 
-### Operations
+The following table lists every operation, with its three readings. $\mathsf{ct}_1$ and $\mathsf{ct}_2$ are blocks of values $m_1$ and $m_2$ and noises $\sigma_1$ and $\sigma_2$, and $k$ is a public value. Plaintext values are taken in $\mathbb{Z}_{2^n}$.
 
-The table lists every operation of `IopLang`, with its three readings. $`\mathsf{ct}_1`$ and $`\mathsf{ct}_2`$ are blocks of values $`m_1`$ and $`m_2`$ and noises $`\sigma_1`$ and $`\sigma_2`$, and $`k`$ is a public value. Plaintext values are taken in $`\mathbb{Z}_{2p}`$. Noise is counted in units of the noise of a freshly bootstrapped block, written $`\sigma_{\mathsf{PBS}}`$.
-
-| Operation | TFHE semantics | Plaintext semantics | Noise semantics |
+| Operation | Ciphertext semantics | Plaintext semantics | Noise semantics |
 |---|---|---|---|
-| `input_ciphertext<pos, size>` | Input $`\overrightarrow{\mathsf{ct}}`$ | Encrypted integer of `size` bits | $`\sigma_{\mathsf{PBS}}`$ on every block |
-| `input_ciphertext_bool<pos>` | Input $`\mathsf{ct}`$ | Encrypted Boolean | $`\sigma_{\mathsf{PBS}}`$ |
-| `input_plaintext<pos, size>` | Input $`\overrightarrow{k}`$ | Public integer of `size` bits | none |
-| `output<pos>`, `output_bool<pos>` | Output | Result of the circuit | must be $`\leq \sigma_{\mathsf{PBS}}`$ |
+| `input_ciphertext<pos, size>` | Input $\overrightarrow{\mathsf{ct}}$ | Encrypted integer of `size` bits | $\sigma_{\mathsf{PBS}}$ on every block |
+| `input_ciphertext_bool<pos>` | Input $\mathsf{ct}$ | Encrypted Boolean | $\sigma_{\mathsf{PBS}}$ |
+| `input_plaintext<pos, size>` | Input $\overrightarrow{k}$ | Public integer of `size` bits | none |
+| `output<pos>`, `output_bool<pos>` | Output | Result of the circuit | must be $\leq \sigma_{\mathsf{PBS}}$ |
 | `decl_ct<size>` | Trivial encryptions of 0 | Integer with all blocks at 0 | 0 |
-| `let_ct_block<v>` | Trivial encryption of $`v`$ | $`v`$ | 0 |
-| `let_pt_block<v>` | | $`k = v`$ | none |
-| `add_ct` | $`\mathsf{Add}(\mathsf{ct}_1, \mathsf{ct}_2)`$ | $`m_1 + m_2`$ | $`\sigma_1 + \sigma_2`$ |
-| `sub_ct` | $`\mathsf{Add}(\mathsf{ct}_1, -\mathsf{ct}_2)`$ | $`m_1 - m_2`$ | $`\sigma_1 + \sigma_2`$ |
-| `add_pt` | $`\mathsf{Add}(\mathsf{ct}_1, \widetilde{k})`$ | $`m_1 + k`$ | $`\sigma_1`$ |
-| `sub_pt` | $`\mathsf{Add}(\mathsf{ct}_1, -\widetilde{k})`$ | $`m_1 - k`$ | $`\sigma_1`$ |
-| `pt_sub` | $`\mathsf{Add}(\widetilde{k}, -\mathsf{ct}_1)`$ | $`k - m_1`$ | $`\sigma_1`$ |
-| `mul_pt` | $`\mathsf{ScalarMult}(\mathsf{ct}_1, k)`$ | $`k \cdot m_1`$ | $`k \cdot \sigma_1`$ |
-| `shl_ct<a>` | $`\mathsf{ScalarMult}(\mathsf{ct}_1, 2^a)`$ | $`2^a \cdot m_1`$ | $`2^a \cdot \sigma_1`$ |
-| `pack_ct<k>` | $`\mathsf{Add}(\mathsf{ScalarMult}(\mathsf{ct}_1, k), \mathsf{ct}_2)`$ | $`k \cdot m_1 + m_2`$ | $`k \cdot \sigma_1 + \sigma_2`$ |
-| `pbs<f>` | $`\mathsf{PBS}(\mathsf{LUT}_{\mathsf{f}}, \mathsf{ct}_1)`$ | $`\mathsf{f}(m_1)`$ | $`\sigma_{\mathsf{PBS}}`$ |
-| `pbs2<f>`, `pbs4<f>`, `pbs8<f>` | $`\mathsf{PBSmanyLUT}`$ | $`\mathsf{f}(m_1 + j \cdot \frac{p}{2}), \mathsf{f}(m_1 + j \cdot \frac{p}{4}), \mathsf{f}(m_1 + j \cdot \frac{p}{8})`$ for $`j = 0, 1, \cdots`$ | $`\sigma_{\mathsf{PBS}}`$ on every output |
-| `extract_ct_block<i>` | Block $`i`$ of $`\overrightarrow{\mathsf{ct}}`$ | $`m_i`$ | $`\sigma_i`$ |
-| `extract_pt_block<i>` | Block $`i`$ of $`\overrightarrow{k}`$ | $`k_i`$ | none |
-| `store_ct_block<i>` | $`\overrightarrow{\mathsf{ct}}`$ with block $`i`$ replaced | Integer with $`m_i`$ replaced | $`\sigma_i`$ replaced |
-| `store_ctbool_block`, `extract_ctbool_block` | Conversion between $`\mathsf{ct}`$ and Boolean | Identity | Identity |
+| `let_ct_block<v>` | Trivial encryption of $v$ | $v$ | 0 |
+| `let_pt_block<v>` | | $k = v$ | none |
+| `add_ct` | $\mathsf{Add}(\mathsf{ct}_1, \mathsf{ct}_2)$ | $m_1 + m_2$ | $\sigma_1 + \sigma_2$ |
+| `sub_ct` | $\mathsf{Add}(\mathsf{ct}_1, -\mathsf{ct}_2)$ | $m_1 - m_2$ | $\sigma_1 + \sigma_2$ |
+| `add_pt` | $\mathsf{Add}(\mathsf{ct}_1, \widetilde{k})$ | $m_1 + k$ | $\sigma_1$ |
+| `sub_pt` | $\mathsf{Add}(\mathsf{ct}_1, -\widetilde{k})$ | $m_1 - k$ | $\sigma_1$ |
+| `pt_sub` | $\mathsf{Add}(\widetilde{k}, -\mathsf{ct}_1)$ | $k - m_1$ | $\sigma_1$ |
+| `mul_pt` | $\mathsf{ScalarMult}(\mathsf{ct}_1, k)$ | $k \cdot m_1$ | $k \cdot \sigma_1$ |
+| `shl_ct<a>` | $\mathsf{ScalarMult}(\mathsf{ct}_1, 2^a)$ | $2^a \cdot m_1$ | $2^a \cdot \sigma_1$ |
+| `pack_ct<k>` | $\mathsf{Add}(\mathsf{ScalarMult}(\mathsf{ct}_1, k), \mathsf{ct}_2)$ | $k \cdot m_1 + m_2$ | $k \cdot \sigma_1 + \sigma_2$ |
+| `pbs<f>` | $\mathsf{PBS}(\mathsf{LUT}_{\mathsf{f}}, \mathsf{ct}_1)$ | $\mathsf{f}(m_1)$ | $\sigma_{\mathsf{PBS}}$ |
+| `pbs2<f>` | $\mathsf{PBSmanyLUT}$ | $\mathsf{f}(m_1 + j \cdot 2^{n-2})$ for $j = 0, 1$ | $\sigma_{\mathsf{PBS}}$ on every output |
+| `pbs4<f>` | $\mathsf{PBSmanyLUT}$ | $\mathsf{f}(m_1 + j \cdot 2^{n-3})$ for $j = 0, \cdots, 3$ | $\sigma_{\mathsf{PBS}}$ on every output |
+| `pbs8<f>` | $\mathsf{PBSmanyLUT}$ | $\mathsf{f}(m_1 + j \cdot 2^{n-4})$ for $j = 0, \cdots, 7$ | $\sigma_{\mathsf{PBS}}$ on every output |
+| `extract_ct_block<i>` | Block $i$ of $\overrightarrow{\mathsf{ct}}$ | $m_i$ | $\sigma_i$ |
+| `extract_pt_block<i>` | Block $i$ of $\overrightarrow{k}$ | $k_i$ | none |
+| `store_ct_block<i>` | $\overrightarrow{\mathsf{ct}}$ with block $i$ replaced | Integer with $m_i$ replaced | $\sigma_i$ replaced |
+| `store_ctbool_block`, `extract_ctbool_block` | Conversion between $\mathsf{ct}$ and Boolean | Identity | Identity |
 | `inspect`, `_copy`, `_consume` | None | Identity, or a sink | Identity, or a sink |
 
-Three remarks on this table:
+Three remarks complete the table:
 
-+ **Every linear operation carries a flavor.** The plaintext semantics is always the arithmetic of $`\mathbb{Z}_{2p}`$. The flavor adds a check, enforced by the emulator: `protect`, the default and the one implied by an unprefixed name, requires operands and result in $`[0, p)`$, so that a following `pbs` reads the non-negated half of its table. `temper` only requires that the result does not wrap around $`2p`$. `wrapping` checks nothing.
-+ **A lookup table is a negacyclic function.** `pbs<f>` takes a table given on $`[0, p)`$, extended by $`\mathsf{f}(x + p) = -\mathsf{f}(x)`$. For the many-lookup variants, the table of `pbs2` is the concatenation of two tables given on $`[0, \frac{p}{2})`$, and its outputs are the lookups at $`m_1`$ and $`m_1 + \frac{p}{2}`$; so when $`m_1 < \frac{p}{2}`$, the outputs are $`\mathsf{f}_1(m_1)`$ and $`\mathsf{f}_2(m_1)`$. The same holds for `pbs4` and `pbs8` with four and eight tables on $`[0, \frac{p}{4})`$ and $`[0, \frac{p}{8})`$. Each `pbs` also carries a [`LookupCheck`](https://docs.rs/zhc_crypto/latest/zhc_crypto/integer_semantics/lut/struct.LookupCheck.html), `Protect` by default, which asserts in emulation that the input is in the arbitrary-function range and that the outputs are below $`p`$. `Permissive` asserts nothing.
-+ **Noise is a budget.** The noise column is an upper bound: standard deviations are added rather than variances, which is exact when operands are correlated and conservative otherwise. Inputs and bootstrap outputs have noise $`\sigma_{\mathsf{PBS}}`$, no value may exceed $`12 \cdot \sigma_{\mathsf{PBS}}`$, and outputs must be fresh so that compiled programs compose. This is checked on every circuit before it is compiled, by [`check_noise`](https://docs.rs/zhc_langs/latest/zhc_langs/ioplang/fn.check_noise.html).
++ **Lookup tables are negacyclic.** The $\mathsf{f}$ of a `pbs<f>` is given on $[0, 2^{n-1})$ and extended negacyclically. A many-lookup evaluates the same table at several points: `pbs2<f>` is built from two tables $\mathsf{f}_1$ and $\mathsf{f}_2$ given on $[0, 2^{n-2})$, concatenated into one $\mathsf{f}$, so that when $m_1 < 2^{n-2}$ its outputs are $\mathsf{f}_1(m_1)$ and $\mathsf{f}_2(m_1)$. The same holds for `pbs4` and `pbs8` with four and eight tables on $[0, 2^{n-3})$ and $[0, 2^{n-4})$.
++ **Operations carry checks.** The plaintext semantics is always the arithmetic of $\mathbb{Z}_{2^n}$, but most circuits intend to stay in the arbitrary half of the tables, and the emulator can verify it. Every linear operation has a _flavor_: `protect`, the default, requires operands and result below $2^{n-1}$; `temper` only requires that the result does not wrap around $2^n$; `wrapping` checks nothing. Every lookup has a [`LookupCheck`](https://docs.rs/zhc_crypto/latest/zhc_crypto/integer_semantics/lut/struct.LookupCheck.html): `Protect`, the default, requires the input to be in the range where the table is arbitrary, and the outputs to be below $2^{n-1}$; `Permissive` requires nothing.
++ **Noise is a budget.** The noise column is an upper bound: standard deviations are added rather than variances, which is exact when operands are correlated and conservative otherwise. Inputs and bootstrap outputs have noise $\sigma_{\mathsf{PBS}}$, no value may exceed $12 \cdot \sigma_{\mathsf{PBS}}$, and outputs must be fresh so that compiled programs compose. This is checked on every circuit before it is compiled, by [`check_noise`](https://docs.rs/zhc_langs/latest/zhc_langs/ioplang/fn.check_noise.html).
 
-These operations are enough to express arbitrary programs. In particular, `pack_ct<msg>` followed by a `pbs` evaluates any function of two clean blocks: the packed block holds $`m_1`$ in its carry bits and $`m_2`$ in its message bits, and a single table reads both.
+These operations are enough to express arbitrary programs. In particular, `pack_ct<2^r>` followed by a `pbs` evaluates any function of two blocks of $r$ bits: the packed block holds $2^r \cdot m_1 + m_2$, and a single table reads both.
 
 ## Example: Addition
 
-The addition of two homomorphic integers illustrates the whole algebra. The blocks are added pairwise, together with the carry coming from the previous block. The sum of two clean blocks and a carry is at most $`2 \cdot \mathsf{msg} - 1`$: it does not fit in the message bits anymore, but it does fit in the block thanks to the carry bits. A lookup then splits it into a clean block of the result and the carry of the next block.
+The addition of two homomorphic integers illustrates the whole algebra. The blocks are added pairwise, together with the carry coming from the previous block. The sum of two blocks of $r$ bits and a carry is at most $2^{r+1} - 1$: it does not fit in $r$ bits anymore, but it does fit in a block. A lookup then splits it into a block of $r$ bits for the result, and the carry of the next block.
 
-With the [`Builder`](https://docs.rs/zhc_builder/latest/zhc_builder/struct.Builder.html), and using a two-output lookup to get the message and the carry from a single bootstrap:
+With the [`Builder`](https://docs.rs/zhc_builder/latest/zhc_builder/struct.Builder.html), and using a two-output lookup to get the result and the carry from a single bootstrap:
 
 ```rust
 use zhc::prelude::*;
@@ -127,4 +119,4 @@ let z = bd.ciphertext_integer_join(&blocks, None);
 bd.ciphertext_integer_output(&z);
 ```
 
-Read with the three semantics: the two `add_ct` compute $`x_i + y_i + c`$ in $`\mathbb{Z}_{2p}`$, a value below $`\frac{p}{2}`$ with the default parameters, with noise at most $`3 \cdot \sigma_{\mathsf{PBS}}`$; the `pbs2` reads it with two tables, the message and the carry of the sum, and returns two fresh blocks. The ripple-carry addition needs one bootstrap per block, each waiting for the previous one. The operations library of ZHC implements faster carry propagations, expressed with the very same operations.
+Read with the three semantics: the two `add_ct` compute $x_i + y_i + c$ in $\mathbb{Z}_{2^n}$, a value below $2^{n-2}$ with the default parameters, with noise at most $3 \cdot \sigma_{\mathsf{PBS}}$; the `pbs2` reads it with two tables, the low $r$ bits and the carry of the sum, and returns two fresh blocks. The ripple-carry addition needs one bootstrap per block, each waiting for the previous one. The operations library of ZHC implements faster carry propagations, expressed with the very same operations.
