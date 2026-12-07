@@ -105,9 +105,9 @@ pub struct HpuInterpreterContext {
     /// Posted blocks of each receiving HPU, keyed by [`Slot`].
     transfers: Store<HpuId, FastMap<Slot, EmulatedCiphertextBlock>>,
     /// Batch argument state for nested `Batch` interpretation.
-    batch_args: FastMap<u8, HpuValue>,
+    batch_args: FastMap<u16, HpuValue>,
     /// Batch return state for nested `Batch` interpretation.
-    batch_rets: FastMap<u8, HpuValue>,
+    batch_rets: FastMap<u16, HpuValue>,
 }
 
 impl HpuInterpreterContext {
@@ -320,7 +320,7 @@ impl Evaluable<HpuValue> for super::HpuInstructionSet {
                 let saved_rets = std::mem::take(&mut context.batch_rets);
 
                 // Collect BatchArg positions sorted, then populate batch_args.
-                let mut arg_positions: SmallVec<u8> = block
+                let mut arg_positions: SmallVec<u16> = block
                     .walk_ops_linear()
                     .filter_map(|op| match op.get_instruction() {
                         BatchArg { pos, .. } => Some(*pos),
@@ -336,7 +336,7 @@ impl Evaluable<HpuValue> for super::HpuInstructionSet {
                 block.evaluate(context).expect("Batch evaluation failed");
 
                 // Collect BatchRet values in sorted position order.
-                let mut ret_positions: SmallVec<u8> = block
+                let mut ret_positions: SmallVec<u16> = block
                     .walk_ops_linear()
                     .filter_map(|op| match op.get_instruction() {
                         BatchRet { pos, .. } => Some(*pos),

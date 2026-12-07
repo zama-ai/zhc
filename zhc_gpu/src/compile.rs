@@ -7,6 +7,7 @@ use zhc::crypto::integer_semantics::Type;
 use zhc::pipeline::{Pipeline, SchedPolicy};
 use zhc::utils::units::{Cycle, MHz};
 
+use crate::circuit::Circuit;
 use crate::lower::{LowerError, lower};
 use crate::program::GpuProgram;
 
@@ -126,14 +127,25 @@ pub fn compile_staged(
         .iter()
         .map(blocks)
         .collect::<Result<_, _>>()?;
+    program.output_bool = prototype
+        .get_returns()
+        .iter()
+        .map(|t| matches!(t, Type::CiphertextBool(_)))
+        .collect();
     Ok(program)
 }
 
 /// Compiles one operation of zhc's catalogue at `bits` bits with 2_2 blocks and the default
 /// cost model.
 pub fn compile_iop(iop: &Iop, bits: u16) -> Result<GpuProgram, LowerError> {
+    compile_circuit(&Circuit::Iop(iop.clone()), bits)
+}
+
+/// Compiles `circuit` at `bits` bits with 2_2 blocks and its cost model
+/// ([`Circuit::cost_model`]).
+pub fn compile_circuit(circuit: &Circuit, bits: u16) -> Result<GpuProgram, LowerError> {
     compile(
-        iop.to_builder(SpecInteger::new(bits, 2, 2)),
-        &GpuCostModel::default(),
+        circuit.to_builder(SpecInteger::new(bits, 2, 2)),
+        &circuit.cost_model(),
     )
 }

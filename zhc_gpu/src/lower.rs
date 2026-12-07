@@ -273,7 +273,8 @@ impl Lowering {
 }
 
 /// Lowers a scheduled HPU program (output of the HPU scheduler, `Batch` regions in place).
-/// The program's input and output shapes are left empty: [`crate::compile`] fills them.
+/// The program's input and output shapes and output types are left empty: [`crate::compile`]
+/// fills them.
 pub fn lower(ir: &IR<HpuLang>, spec: SpecBlock) -> Result<GpuProgram, LowerError> {
     use HpuInstructionSet::*;
     let mut l = Lowering::default();
@@ -326,6 +327,7 @@ pub fn lower(ir: &IR<HpuLang>, spec: SpecBlock) -> Result<GpuProgram, LowerError
         n_slots: l.n_slots,
         input_blocks: Vec::new(),
         output_blocks: Vec::new(),
+        output_bool: Vec::new(),
         inputs: l.inputs,
         outputs: l.outputs,
         luts: l.luts,

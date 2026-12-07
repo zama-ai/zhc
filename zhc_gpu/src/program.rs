@@ -108,6 +108,8 @@ pub struct GpuProgram {
     pub input_blocks: Vec<usize>,
     /// Block count of each output, in return order.
     pub output_blocks: Vec<usize>,
+    /// Whether each output is a boolean (one block encrypting 0 or 1), in return order.
+    pub output_bool: Vec<bool>,
     /// Input blocks, bound to slots before the first operation.
     pub inputs: Vec<(TSrcId, Slot)>,
     /// Output blocks, read from slots after the last operation. Several outputs may share a slot.
@@ -254,7 +256,7 @@ mod tests {
     //! The program run on clear blocks (zhc's block emulation, negacyclic PBS included) must
     //! give the operation's clear result.
     use super::*;
-    use crate::{Iop, compile_iop};
+    use crate::{Circuit, Iop, compile_circuit, compile_iop};
     use rand::{RngExt, SeedableRng, rngs::SmallRng};
 
     /// Runs `p` on clear blocks; values are complete block bits (padding included).
@@ -346,6 +348,160 @@ mod tests {
                     erc7984(bits, from, to, amount),
                     "{bits} bits: from {from} to {to} amount {amount}"
                 );
+            }
+        }
+    }
+
+    /// The backend's whitepaper circuit: zhc's transfer function, within the default budget of 5
+    /// as on the backend.
+    #[test]
+    fn erc7984_whitepaper_matches_clear() {
+        let mut rng = SmallRng::seed_from_u64(347);
+        for bits in [16u32, 32, 64] {
+            let p = compile_circuit(&Circuit::Erc7984Whitepaper, bits as u16).unwrap();
+            let l = p.check_noise_rule(5).unwrap();
+            println!(
+                "{bits} bits: {l:?}, {} levels, {} PBS\n{}",
+                p.batches().len(),
+                p.pbs_count(),
+                p.listing()
+            );
+            let m = (1u128 << bits) - 1;
+            let mut cases = vec![(0, 0, 0), (5, 3, 5), (4, 3, 5), (m, m, m), (m, 1, 0), (1, m, 1)];
+            cases.extend((0..200).map(|_| {
+                let r = |rng: &mut SmallRng| rng.random::<u64>() as u128 & m;
+                (r(&mut rng), r(&mut rng), r(&mut rng))
+            }));
+            for (from, to, amount) in cases {
+                assert_eq!(
+                    run(&p, &[from, to, amount]),
+                    erc7984(bits, from, to, amount),
+                    "{bits} bits: from {from} to {to} amount {amount}"
+                );
+            }
+        }
+    }
+
+    /// The low-depth addition and multiplication, within the budget of 12.
+    #[test]
+    fn low_depth_add_mul_match_clear() {
+        let mut rng = SmallRng::seed_from_u64(64);
+        for bits in [8u32, 16, 32, 64] {
+            let m = (1u128 << bits) - 1;
+            let add = compile_circuit(&Circuit::AddLowDepth, bits as u16).unwrap();
+            let mul = compile_circuit(&Circuit::MulLowDepth, bits as u16).unwrap();
+            let tri = compile_circuit(&Circuit::MulTriLowDepth, bits as u16).unwrap();
+            for p in [&add, &mul, &tri] {
+                let l = p.check_noise_rule(12).unwrap();
+                println!("{bits} bits: {l:?}\n{}", p.listing());
+            }
+            let mut cases = vec![(0, 0), (m, m), (m, 1), (1, m)];
+            cases.extend((0..100).map(|_| {
+                let r = |rng: &mut SmallRng| rng.random::<u64>() as u128 & m;
+                (r(&mut rng), r(&mut rng))
+            }));
+            for (a, b) in cases {
+                assert_eq!(run(&add, &[a, b]), vec![(a + b) & m], "{bits} bits: {a} + {b}");
+                assert_eq!(run(&mul, &[a, b]), vec![(a * b) & m], "{bits} bits: {a} * {b}");
+                assert_eq!(run(&tri, &[a, b]), vec![(a * b) & m], "{bits} bits: tri {a} * {b}");
+            }
+        }
+    }
+
+    /// Goldschmidt division at 64 bits: quotient and remainder, divisor 0 included (all-ones
+    /// quotient, the dividend as remainder).
+    #[test]
+    fn div_goldschmidt_matches_clear() {
+        let p = compile_circuit(&Circuit::DivGoldschmidt, 64).unwrap();
+        let l = p.check_noise_rule(12).unwrap();
+        println!("64 bits: {l:?}, {} levels, {} PBS", p.batches().len(), p.pbs_count());
+        let m = u64::MAX as u128;
+        let mut rng = SmallRng::seed_from_u64(9);
+        let mut cases = vec![(0, 1), (m, 1), (m, m), (5, 0), (m, 3), (1, m), (m - 1, m)];
+        cases.extend((0..50).map(|_| {
+            let d = rng.random::<u64>() >> (rng.random::<u32>() % 64);
+            (rng.random::<u64>() as u128, d as u128)
+        }));
+        for (n, d) in cases {
+            let expected = if d == 0 { vec![m, n] } else { vec![n / d, n % d] };
+            assert_eq!(run(&p, &[n, d]), expected, "{n} / {d}");
+        }
+    }
+
+    /// Hybrid contains of 10 elements at 64 bits: absent, present at each position, and a near
+    /// miss one bit away.
+    #[test]
+    fn contains_hybrid_matches_clear() {
+        let p = compile_circuit(&Circuit::ContainsHybrid { n: 10 }, 64).unwrap();
+        let l = p.check_noise_rule(12).unwrap();
+        println!("64 bits: {l:?}, {} levels, {} PBS", p.batches().len(), p.pbs_count());
+        let mut rng = SmallRng::seed_from_u64(10);
+        for _ in 0..10 {
+            let mut v: Vec<u128> = (0..11).map(|_| rng.random::<u64>() as u128).collect();
+            assert_eq!(run(&p, &v), vec![0], "absent: {v:x?}");
+            for pos in 0..10 {
+                let keep = v[pos];
+                v[pos] = v[10];
+                assert_eq!(run(&p, &v), vec![1], "at {pos}: {v:x?}");
+                v[pos] = v[10] ^ (1 << (rng.random::<u32>() % 64));
+                assert_eq!(run(&p, &v), vec![0], "near miss at {pos}: {v:x?}");
+                v[pos] = keep;
+            }
+        }
+    }
+
+    /// Four tree-ripple transfers in one program, each against the clear transfer.
+    #[test]
+    fn erc7984_tree_ripple_matches_clear() {
+        let mut rng = SmallRng::seed_from_u64(4);
+        for bits in [16u32, 64] {
+            let p = compile_circuit(&Circuit::Erc7984TreeRipple { n: 4 }, bits as u16).unwrap();
+            let l = p.check_noise_rule(12).unwrap();
+            println!("{bits} bits: {l:?}\n{}", p.listing());
+            let m = (1u128 << bits) - 1;
+            for _ in 0..50 {
+                let inputs: Vec<u128> = (0..12).map(|_| rng.random::<u64>() as u128 & m).collect();
+                let expected: Vec<u128> = (inputs.chunks(3))
+                    .flat_map(|t| erc7984(bits, t[0], t[1], t[2]))
+                    .collect();
+                assert_eq!(run(&p, &inputs), expected, "{bits} bits: {inputs:?}");
+            }
+        }
+    }
+
+    /// kv_store get on 64 entries, 64-bit keys and values: stored keys, near misses one digit
+    /// away and random misses.
+    #[test]
+    fn kv_store_get_matches_clear() {
+        let mut rng = SmallRng::seed_from_u64(64);
+        let mut keys: Vec<u64> = Vec::new();
+        while keys.len() < 64 {
+            let k = rng.random::<u64>();
+            if !keys.contains(&k) {
+                keys.push(k);
+            }
+        }
+        let values: Vec<u128> = (0..64).map(|_| rng.random::<u64>() as u128).collect();
+        let circuit = Circuit::KvStoreGet { keys: keys.clone(), value_bits: 64 };
+        let p = compile_circuit(&circuit, 64).unwrap();
+        let l = p.check_noise_rule(12).unwrap();
+        println!("{circuit}: {l:?}, {} levels, {} PBS", p.batches().len(), p.pbs_count());
+        let get = |key: u64| {
+            let mut inputs = vec![key as u128];
+            inputs.extend(&values);
+            run(&p, &inputs)
+        };
+        for (i, &k) in keys.iter().enumerate().step_by(7).chain([(63, &keys[63])]) {
+            assert_eq!(get(k), vec![values[i], 1], "key {i}: {k:#x}");
+            let near = k ^ (1 << (2 * (rng.random::<u32>() % 32)));
+            if !keys.contains(&near) {
+                assert_eq!(get(near), vec![0, 0], "near miss of key {i}: {near:#x}");
+            }
+        }
+        for _ in 0..4 {
+            let miss = rng.random::<u64>();
+            if !keys.contains(&miss) {
+                assert_eq!(get(miss), vec![0, 0], "miss: {miss:#x}");
             }
         }
     }

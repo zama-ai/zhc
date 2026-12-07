@@ -176,10 +176,10 @@ pub enum HpuInstructionSet {
     Batch { block: Box<IR<HpuLang>> },
     /// Batch input at positional slot `pos`. Appears inside a
     /// [`Batch`](Self::Batch) block. `() → (ty)`
-    BatchArg { pos: u8, ty: HpuTypeSystem },
+    BatchArg { pos: u16, ty: HpuTypeSystem },
     /// Batch output at positional slot `pos`. Appears inside a
     /// [`Batch`](Self::Batch) block. `(ty) → ()`
-    BatchRet { pos: u8, ty: HpuTypeSystem },
+    BatchRet { pos: u16, ty: HpuTypeSystem },
     /// Uncut transfer from one HPU to another.
     /// (CtRegister) -> (CtRegister)
     Transfer { src: HpuId, dst: HpuId },
