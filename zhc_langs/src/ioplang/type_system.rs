@@ -19,14 +19,6 @@ pub enum IopTypeSystem {
     CiphertextBlock,
     /// Single plaintext block.
     PlaintextBlock,
-    /// Single-output lookup table.
-    Lut1,
-    /// Two-output lookup table.
-    Lut2,
-    /// Four-output lookup table.
-    Lut4,
-    /// Eight-output lookup table.
-    Lut8,
 }
 
 impl DialectTypeSystem for IopTypeSystem {}
