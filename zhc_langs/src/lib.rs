@@ -22,4 +22,5 @@ pub mod ioplang;
 pub mod pipelinelang;
 pub mod tasklang;
 pub mod vmlang;
+pub mod gpulang;
 pub use zhc_ir::visualization::layoutlang;
